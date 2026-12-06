@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blackrock Villas – First Floor Planner</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <h1>Blackrock Villas <span>First Floor Planner</span></h1>
+    <p class="disclaimer">Plans are indicative only. Room sizes are estimated from the brochure areas, not measured. Check every dimension on site before you buy furniture.</p>
+  </div>
+</header>
+
+<main>
+  <!-- Overview -->
+  <section id="overview" class="view">
+    <div class="ov-plan">
+      <div id="ov-svg" class="ov-svg" aria-label="First floor plan"></div>
+      <div id="ov-tip" class="tip" hidden></div>
+    </div>
+    <aside class="ov-side">
+      <h2>Choose an apartment</h2>
+      <div class="legend" id="legend"></div>
+      <ul id="apt-list" class="apt-list"></ul>
+    </aside>
+  </section>
+
+  <!-- Planner -->
+  <section id="planner" class="view" hidden>
+    <div class="pl-bar">
+      <a href="#" class="btn ghost" id="back">← All apartments</a>
+      <div class="pl-title"><strong id="pl-name"></strong> <span id="pl-meta"></span></div>
+      <div class="tools" role="toolbar" aria-label="Tools">
+        <button class="btn tool active" data-tool="select" title="Select, move and rotate (V)">Select</button>
+        <button class="btn tool" data-tool="measure" title="Measure a distance (M)">Measure</button>
+        <button class="btn tool" data-tool="poly" title="Draw a custom shape: click points, double-click to finish (P)">Draw shape</button>
+      </div>
+      <div class="toggles">
+        <label><input type="checkbox" id="t-grid" checked> Grid</label>
+        <label><input type="checkbox" id="t-fade"> Fade brochure furniture</label>
+        <label><input type="checkbox" id="t-labels" checked> Labels</label>
+      </div>
+      <div class="actions">
+        <button class="btn" id="fit" title="Zoom to fit">Fit</button>
+        <button class="btn" id="export">Export PNG</button>
+        <button class="btn danger" id="clear">Clear</button>
+      </div>
+    </div>
+
+    <div class="pl-body">
+      <aside class="catalog" id="catalog">
+        <h3>Furniture</h3>
+        <div id="cat-list"></div>
+        <details class="custom" open>
+          <summary>Custom rectangle</summary>
+          <form id="custom-rect">
+            <label>Name <input name="label" value="Item" maxlength="40"></label>
+            <div class="row">
+              <label>Width (cm) <input name="w" type="number" min="5" max="1000" step="1" value="100" required></label>
+              <label>Depth (cm) <input name="d" type="number" min="5" max="1000" step="1" value="60" required></label>
+            </div>
+            <button class="btn primary" type="submit">Add</button>
+          </form>
+          <p class="hint">For any other outline use <b>Draw shape</b>: click the corners, double-click or press Enter to finish.</p>
+        </details>
+      </aside>
+
+      <div class="stage-wrap">
+        <svg id="stage" xmlns="http://www.w3.org/2000/svg" tabindex="0" aria-label="Apartment plan">
+          <defs>
+            <pattern id="grid-minor" patternUnits="userSpaceOnUse" width="0.5" height="0.5">
+              <path d="M0.5 0H0V0.5" fill="none" stroke="#7d8fb3" stroke-width="0.006" opacity="0.45"/>
+            </pattern>
+            <pattern id="grid-major" patternUnits="userSpaceOnUse" width="1" height="1">
+              <rect width="1" height="1" fill="url(#grid-minor)"/>
+              <path d="M1 0H0V1" fill="none" stroke="#4d6391" stroke-width="0.012" opacity="0.5"/>
+            </pattern>
+          </defs>
+          <g id="world">
+            <g id="plan"></g>
+            <rect id="grid" fill="url(#grid-major)" pointer-events="none"/>
+            <g id="scalebar"></g>
+            <g id="items"></g>
+            <g id="overlay"></g>
+          </g>
+        </svg>
+        <div class="stage-hint" id="stage-hint">Drag empty space to pan, scroll to zoom. Select an item: drag to move, drag the round handle to rotate (Shift = free angle), Delete to remove.</div>
+      </div>
+
+      <aside class="props" id="props">
+        <h3>Selected item</h3>
+        <div id="props-empty" class="muted">Nothing selected. Click an item on the plan, or add one from the list.</div>
+        <form id="props-form" hidden>
+          <label>Name <input name="label" maxlength="40"></label>
+          <div class="row" id="props-size">
+            <label>Width (cm) <input name="w" type="number" min="5" max="1000" step="1"></label>
+            <label>Depth (cm) <input name="d" type="number" min="5" max="1000" step="1"></label>
+          </div>
+          <label>Rotation (°) <input name="rot" type="number" step="1"></label>
+          <label>Colour <input name="color" type="color"></label>
+          <div class="row btns">
+            <button type="button" class="btn" id="rot90" title="Rotate 90° (R)">Rotate 90°</button>
+            <button type="button" class="btn" id="dup" title="Duplicate (Ctrl+D)">Duplicate</button>
+            <button type="button" class="btn danger" id="del" title="Delete (Del)">Delete</button>
+          </div>
+        </form>
+        <div class="info" id="apt-info"></div>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  Floor plan source: Blackrock Villas sales brochure, “Garden View – First Floor” (Glenveagh Homes).
+  Plans and dimensions are indicative only and subject to change. Not an official tool of the developer.
+  Your furniture layouts are stored only in this browser.
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,2074 @@
+{
+ "source": "Blackrock Villas Brochure-3.pdf, page 18 (Garden View - First Floor)",
+ "disclaimer": "Plans and dimensions are indicative only and subject to change.",
+ "units": "Polygons and SVGs use PDF points; multiply by metersPerUnit for metres.",
+ "metersPerUnit": 0.17993,
+ "scaleMethod": "median of sqrt(table m2 / floor-fill area) over all apartments",
+ "areaScaleSpread": 0.0344,
+ "counterCheck": {
+  "assumedDepthM": 0.6,
+  "found": 25,
+  "medianScale": 0.17704,
+  "spread": 0.2367,
+  "deviationFromAreaScale": -0.0161,
+  "medianDepthAtAreaScaleM": 0.61
+ },
+ "planViewBox": [
+  149.43,
+  147.81,
+  292.89,
+  609.28
+ ],
+ "apartments": [
+  {
+   "apt": 8,
+   "name": "Drake",
+   "type": "1-Bed",
+   "m2": 48.4,
+   "ft2": 521,
+   "poly": [
+    [
+     275.04,
+     223.79
+    ],
+    [
+     314.56,
+     223.79
+    ],
+    [
+     314.56,
+     261.66
+    ],
+    [
+     275.04,
+     261.66
+    ]
+   ],
+   "bbox": [
+    275.04,
+    223.79,
+    314.56,
+    261.66
+   ],
+   "areaPt2": 1496.42,
+   "balconies": [],
+   "areaAtGlobalScale": 48.45,
+   "scaleArea": 0.17984,
+   "counterDepthPt": 3.824,
+   "counterDepthM": 0.688,
+   "scaleCounter": 0.1569,
+   "flags": [
+    "counter scale deviates -12.8% from area scale"
+   ],
+   "svg": "data/apt-8.svg"
+  },
+  {
+   "apt": 9,
+   "name": "Swift",
+   "type": "2-Bed",
+   "m2": 77.7,
+   "ft2": 836,
+   "poly": [
+    [
+     221.49,
+     223.84
+    ],
+    [
+     274.27,
+     223.84
+    ],
+    [
+     274.27,
+     268.07
+    ],
+    [
+     221.49,
+     268.07
+    ]
+   ],
+   "bbox": [
+    221.49,
+    223.84,
+    274.27,
+    268.07
+   ],
+   "areaPt2": 2334.71,
+   "balconies": [],
+   "areaAtGlobalScale": 75.59,
+   "scaleArea": 0.18243,
+   "counterDepthPt": 3.347,
+   "counterDepthM": 0.602,
+   "scaleCounter": 0.17927,
+   "flags": [],
+   "svg": "data/apt-9.svg"
+  },
+  {
+   "apt": 10,
+   "name": "Lark",
+   "type": "2-Bed",
+   "m2": 82.3,
+   "ft2": 886,
+   "poly": [
+    [
+     214.18,
+     228.52
+    ],
+    [
+     214.18,
+     224.32
+    ],
+    [
+     196.46,
+     224.32
+    ],
+    [
+     196.46,
+     222.31
+    ],
+    [
+     164.72,
+     222.31
+    ],
+    [
+     164.72,
+     268.07
+    ],
+    [
+     177.51,
+     268.07
+    ],
+    [
+     177.51,
+     268.32
+    ],
+    [
+     220.14,
+     268.32
+    ],
+    [
+     220.14,
+     228.52
+    ]
+   ],
+   "bbox": [
+    164.72,
+    222.31,
+    220.14,
+    268.32
+   ],
+   "areaPt2": 2473.68,
+   "balconies": [],
+   "areaAtGlobalScale": 80.09,
+   "scaleArea": 0.1824,
+   "counterDepthPt": null,
+   "counterDepthM": null,
+   "scaleCounter": null,
+   "flags": [
+    "no kitchen counter found"
+   ],
+   "svg": "data/apt-10.svg"
+  },
+  {
+   "apt": 11,
+   "name": "Wagtail",
+   "type": "2-Bed",
+   "m2": 79.2,
+   "ft2": 853,
+   "poly": [
+    [
+     211.97,
+     167.96
+    ],
+    [
+     190.7,
+     166.89
+    ],
+    [
+     184.83,
+     167.02
+    ],
+    [
+     163.99,
+     167.05
+    ],
+    [
+     164.15,
+     221.32
+    ],
+    [
+     196.22,
+     221.11
+    ],
+    [
+     196.22,
+     211.4
+    ],
+    [
+     211.97,
+     211.4
+    ]
+   ],
+   "bbox": [
+    163.99,
+    166.89,
+    211.97,
+    221.32
+   ],
+   "areaPt2": 2432.66,
+   "balconies": [],
+   "areaAtGlobalScale": 78.76,
+   "scaleArea": 0.18044,
+   "counterDepthPt": 3.347,
+   "counterDepthM": 0.602,
+   "scaleCounter": 0.17927,
+   "flags": [],
+   "svg": "data/apt-11.svg"
+  },
+  {
+   "apt": 12,
+   "name": "Dove",
+   "type": "2-Bed",
+   "m2": 75.9,
+   "ft2": 817,
+   "poly": [
+    [
+     265.91,
+     166.89
+    ],
+    [
+     213.36,
+     166.89
+    ],
+    [
+     213.36,
+     201.02
+    ],
+    [
+     212.66,
+     201.02
+    ],
+    [
+     212.66,
+     211.68
+    ],
+    [
+     259.35,
+     211.68
+    ],
+    [
+     259.35,
+     207.67
+    ],
+    [
+     265.91,
+     207.67
+    ]
+   ],
+   "bbox": [
+    212.66,
+    166.89,
+    265.91,
+    211.68
+   ],
+   "areaPt2": 2335.4,
+   "balconies": [],
+   "areaAtGlobalScale": 75.61,
+   "scaleArea": 0.18028,
+   "counterDepthPt": 3.394,
+   "counterDepthM": 0.611,
+   "scaleCounter": 0.17678,
+   "flags": [],
+   "svg": "data/apt-12.svg"
+  },
+  {
+   "apt": 13,
+   "name": "Swift",
+   "type": "2-Bed",
+   "m2": 78.5,
+   "ft2": 845,
+   "poly": [
+    [
+     368.01,
+     168.39
+    ],
+    [
+     368.01,
+     166.43
+    ],
+    [
+     351.47,
+     166.43
+    ],
+    [
+     351.47,
+     168.39
+    ],
+    [
+     314.95,
+     168.39
+    ],
+    [
+     314.95,
+     211.34
+    ],
+    [
+     370.56,
+     211.34
+    ],
+    [
+     370.56,
+     168.39
+    ]
+   ],
+   "bbox": [
+    314.95,
+    166.43,
+    370.56,
+    211.34
+   ],
+   "areaPt2": 2420.68,
+   "balconies": [],
+   "areaAtGlobalScale": 78.37,
+   "scaleArea": 0.18008,
+   "counterDepthPt": 3.56,
+   "counterDepthM": 0.641,
+   "scaleCounter": 0.16854,
+   "flags": [
+    "counter scale deviates -6.3% from area scale"
+   ],
+   "svg": "data/apt-13.svg"
+  },
+  {
+   "apt": 14,
+   "name": "Kingfisher",
+   "type": "3-Bed",
+   "m2": 96.9,
+   "ft2": 1043,
+   "poly": [
+    [
+     419.76,
+     167.61
+    ],
+    [
+     371.92,
+     168.39
+    ],
+    [
+     371.92,
+     225.12
+    ],
+    [
+     376.42,
+     225.12
+    ],
+    [
+     376.42,
+     231.59
+    ],
+    [
+     418.82,
+     231.59
+    ],
+    [
+     418.82,
+     225.12
+    ],
+    [
+     419.76,
+     224.33
+    ]
+   ],
+   "bbox": [
+    371.92,
+    167.61,
+    419.76,
+    231.59
+   ],
+   "areaPt2": 3006.81,
+   "balconies": [],
+   "areaAtGlobalScale": 97.35,
+   "scaleArea": 0.17952,
+   "counterDepthPt": 3.56,
+   "counterDepthM": 0.641,
+   "scaleCounter": 0.16854,
+   "flags": [
+    "counter scale deviates -6.3% from area scale"
+   ],
+   "svg": "data/apt-14.svg"
+  },
+  {
+   "apt": 15,
+   "name": "Lark",
+   "type": "2-Bed",
+   "m2": 81.4,
+   "ft2": 876,
+   "poly": [
+    [
+     420.43,
+     232.74
+    ],
+    [
+     375.48,
+     232.74
+    ],
+    [
+     375.48,
+     244.91
+    ],
+    [
+     371.27,
+     244.91
+    ],
+    [
+     371.27,
+     258.51
+    ],
+    [
+     371.51,
+     258.51
+    ],
+    [
+     371.51,
+     294.85
+    ],
+    [
+     408.21,
+     294.85
+    ],
+    [
+     408.21,
+     257.35
+    ],
+    [
+     420.43,
+     257.35
+    ]
+   ],
+   "bbox": [
+    371.27,
+    232.74,
+    420.43,
+    294.85
+   ],
+   "areaPt2": 2534.95,
+   "balconies": [],
+   "areaAtGlobalScale": 82.07,
+   "scaleArea": 0.1792,
+   "counterDepthPt": 3.56,
+   "counterDepthM": 0.641,
+   "scaleCounter": 0.16854,
+   "flags": [
+    "counter scale deviates -6.3% from area scale"
+   ],
+   "svg": "data/apt-15.svg"
+  },
+  {
+   "apt": 16,
+   "name": "Starling",
+   "type": "2-Bed",
+   "m2": 84.9,
+   "ft2": 914,
+   "poly": [
+    [
+     371.82,
+     296.04
+    ],
+    [
+     371.82,
+     292.54
+    ],
+    [
+     315.25,
+     292.54
+    ],
+    [
+     315.25,
+     325.14
+    ],
+    [
+     363.75,
+     325.14
+    ],
+    [
+     363.75,
+     325.74
+    ],
+    [
+     396.32,
+     325.74
+    ],
+    [
+     396.32,
+     296.04
+    ]
+   ],
+   "bbox": [
+    315.25,
+    292.54,
+    396.32,
+    325.74
+   ],
+   "areaPt2": 2576.91,
+   "balconies": [],
+   "areaAtGlobalScale": 83.43,
+   "scaleArea": 0.18151,
+   "counterDepthPt": null,
+   "counterDepthM": null,
+   "scaleCounter": null,
+   "flags": [
+    "no kitchen counter found"
+   ],
+   "svg": "data/apt-16.svg"
+  },
+  {
+   "apt": 17,
+   "name": "Crest",
+   "type": "1-Bed",
+   "m2": 64.3,
+   "ft2": 692,
+   "poly": [
+    [
+     359.02,
+     240.92
+    ],
+    [
+     329.37,
+     240.92
+    ],
+    [
+     329.37,
+     240.72
+    ],
+    [
+     315.19,
+     240.72
+    ],
+    [
+     315.19,
+     268.32
+    ],
+    [
+     325.22,
+     268.32
+    ],
+    [
+     325.22,
+     275.65
+    ],
+    [
+     325.22,
+     284.58
+    ],
+    [
+     325.22,
+     292.17
+    ],
+    [
+     354.65,
+     292.17
+    ],
+    [
+     354.65,
+     284.58
+    ],
+    [
+     359.02,
+     284.58
+    ]
+   ],
+   "bbox": [
+    315.19,
+    240.72,
+    359.02,
+    292.17
+   ],
+   "areaPt2": 1976.74,
+   "balconies": [],
+   "areaAtGlobalScale": 64.0,
+   "scaleArea": 0.18036,
+   "counterDepthPt": 3.258,
+   "counterDepthM": 0.586,
+   "scaleCounter": 0.18416,
+   "flags": [],
+   "svg": "data/apt-17.svg"
+  },
+  {
+   "apt": 61,
+   "name": "Martin",
+   "type": "2-Bed",
+   "m2": 76.9,
+   "ft2": 828,
+   "poly": [
+    [
+     267.91,
+     463.51
+    ],
+    [
+     267.91,
+     460.12
+    ],
+    [
+     221.21,
+     460.12
+    ],
+    [
+     221.21,
+     463.51
+    ],
+    [
+     221.21,
+     471.13
+    ],
+    [
+     221.21,
+     504.54
+    ],
+    [
+     274.63,
+     504.54
+    ],
+    [
+     274.63,
+     463.51
+    ]
+   ],
+   "bbox": [
+    221.21,
+    460.12,
+    274.63,
+    504.54
+   ],
+   "areaPt2": 2350.11,
+   "balconies": [],
+   "areaAtGlobalScale": 76.09,
+   "scaleArea": 0.18089,
+   "counterDepthPt": null,
+   "counterDepthM": null,
+   "scaleCounter": null,
+   "flags": [
+    "no kitchen counter found"
+   ],
+   "svg": "data/apt-61.svg"
+  },
+  {
+   "apt": 62,
+   "name": "Lark",
+   "type": "2-Bed",
+   "m2": 82.3,
+   "ft2": 886,
+   "poly": [
+    [
+     196.82,
+     460.12
+    ],
+    [
+     196.82,
+     458.75
+    ],
+    [
+     164.56,
+     458.75
+    ],
+    [
+     164.56,
+     505.42
+    ],
+    [
+     190.42,
+     505.42
+    ],
+    [
+     190.42,
+     505.65
+    ],
+    [
+     220.18,
+     505.65
+    ],
+    [
+     220.18,
+     460.12
+    ]
+   ],
+   "bbox": [
+    164.56,
+    458.75,
+    220.18,
+    505.65
+   ],
+   "areaPt2": 2570.31,
+   "balconies": [],
+   "areaAtGlobalScale": 83.22,
+   "scaleArea": 0.17894,
+   "counterDepthPt": null,
+   "counterDepthM": null,
+   "scaleCounter": null,
+   "flags": [
+    "no kitchen counter found"
+   ],
+   "svg": "data/apt-62.svg"
+  },
+  {
+   "apt": 63,
+   "name": "Wagtail",
+   "type": "2-Bed",
+   "m2": 80.5,
+   "ft2": 866,
+   "poly": [
+    [
+     212.02,
+     402.67
+    ],
+    [
+     196.82,
+     402.67
+    ],
+    [
+     196.82,
+     402.48
+    ],
+    [
+     163.95,
+     402.48
+    ],
+    [
+     163.95,
+     457.38
+    ],
+    [
+     196.82,
+     457.38
+    ],
+    [
+     196.82,
+     448.07
+    ],
+    [
+     212.02,
+     448.07
+    ]
+   ],
+   "bbox": [
+    163.95,
+    402.48,
+    212.02,
+    457.38
+   ],
+   "areaPt2": 2494.66,
+   "balconies": [],
+   "areaAtGlobalScale": 80.77,
+   "scaleArea": 0.17964,
+   "counterDepthPt": 4.191,
+   "counterDepthM": 0.754,
+   "scaleCounter": 0.14316,
+   "flags": [
+    "counter scale deviates -20.4% from area scale"
+   ],
+   "svg": "data/apt-63.svg"
+  },
+  {
+   "apt": 64,
+   "name": "Swallow",
+   "type": "1-Bed",
+   "m2": 59.0,
+   "ft2": 635,
+   "poly": [
+    [
+     267.33,
+     401.98
+    ],
+    [
+     224.63,
+     401.98
+    ],
+    [
+     224.63,
+     402.48
+    ],
+    [
+     213.42,
+     402.48
+    ],
+    [
+     213.42,
+     447.6
+    ],
+    [
+     232.2,
+     447.6
+    ],
+    [
+     232.2,
+     431.15
+    ],
+    [
+     267.33,
+     431.15
+    ]
+   ],
+   "bbox": [
+    213.42,
+    401.98,
+    267.33,
+    447.6
+   ],
+   "areaPt2": 1876.41,
+   "balconies": [],
+   "areaAtGlobalScale": 60.75,
+   "scaleArea": 0.17732,
+   "counterDepthPt": 4.079,
+   "counterDepthM": 0.734,
+   "scaleCounter": 0.14709,
+   "flags": [
+    "counter scale deviates -18.3% from area scale"
+   ],
+   "svg": "data/apt-64.svg"
+  },
+  {
+   "apt": 65,
+   "name": "Swift",
+   "type": "2-Bed",
+   "m2": 78.0,
+   "ft2": 840,
+   "poly": [
+    [
+     360.18,
+     389.41
+    ],
+    [
+     352.25,
+     389.41
+    ],
+    [
+     352.25,
+     384.89
+    ],
+    [
+     314.36,
+     384.89
+    ],
+    [
+     314.36,
+     427.26
+    ],
+    [
+     314.1,
+     427.26
+    ],
+    [
+     314.1,
+     445.22
+    ],
+    [
+     314.17,
+     445.22
+    ],
+    [
+     314.17,
+     447.56
+    ],
+    [
+     333.42,
+     447.56
+    ],
+    [
+     333.42,
+     445.22
+    ],
+    [
+     336.09,
+     445.22
+    ],
+    [
+     336.09,
+     431.15
+    ],
+    [
+     347.22,
+     431.15
+    ],
+    [
+     347.22,
+     432.57
+    ],
+    [
+     355.41,
+     432.57
+    ],
+    [
+     355.41,
+     422.67
+    ],
+    [
+     359.27,
+     422.67
+    ],
+    [
+     359.27,
+     413.12
+    ],
+    [
+     360.18,
+     413.12
+    ]
+   ],
+   "bbox": [
+    314.1,
+    384.89,
+    360.18,
+    447.56
+   ],
+   "areaPt2": 2402.21,
+   "balconies": [],
+   "areaAtGlobalScale": 77.77,
+   "scaleArea": 0.18019,
+   "counterDepthPt": null,
+   "counterDepthM": null,
+   "scaleCounter": null,
+   "flags": [
+    "no kitchen counter found"
+   ],
+   "svg": "data/apt-65.svg"
+  },
+  {
+   "apt": 66,
+   "name": "Drake",
+   "type": "1-Bed",
+   "m2": 50.1,
+   "ft2": 539,
+   "poly": [
+    [
+     313.98,
+     348.72
+    ],
+    [
+     359.48,
+     348.72
+    ],
+    [
+     359.48,
+     383.41
+    ],
+    [
+     313.98,
+     383.41
+    ]
+   ],
+   "bbox": [
+    313.98,
+    348.72,
+    359.48,
+    383.41
+   ],
+   "areaPt2": 1578.28,
+   "balconies": [],
+   "areaAtGlobalScale": 51.1,
+   "scaleArea": 0.17817,
+   "counterDepthPt": null,
+   "counterDepthM": null,
+   "scaleCounter": null,
+   "flags": [
+    "no kitchen counter found"
+   ],
+   "svg": "data/apt-66.svg"
+  },
+  {
+   "apt": 67,
+   "name": "Starling",
+   "type": "2-Bed",
+   "m2": 86.5,
+   "ft2": 931,
+   "poly": [
+    [
+     407.95,
+     327.33
+    ],
+    [
+     364.55,
+     327.33
+    ],
+    [
+     364.55,
+     327.64
+    ],
+    [
+     313.73,
+     327.64
+    ],
+    [
+     313.73,
+     348.12
+    ],
+    [
+     359.48,
+     348.12
+    ],
+    [
+     359.48,
+     371.49
+    ],
+    [
+     371.0,
+     371.49
+    ],
+    [
+     371.0,
+     360.59
+    ],
+    [
+     407.95,
+     360.59
+    ]
+   ],
+   "bbox": [
+    313.73,
+    327.33,
+    407.95,
+    371.49
+   ],
+   "areaPt2": 2673.25,
+   "balconies": [],
+   "areaAtGlobalScale": 86.55,
+   "scaleArea": 0.17988,
+   "counterDepthPt": 3.246,
+   "counterDepthM": 0.584,
+   "scaleCounter": 0.18484,
+   "flags": [],
+   "svg": "data/apt-67.svg"
+  },
+  {
+   "apt": 68,
+   "name": "Drake",
+   "type": "1-Bed",
+   "m2": 49.6,
+   "ft2": 534,
+   "poly": [
+    [
+     371.84,
+     361.78
+    ],
+    [
+     418.23,
+     361.78
+    ],
+    [
+     418.23,
+     397.46
+    ],
+    [
+     371.84,
+     397.46
+    ]
+   ],
+   "bbox": [
+    371.84,
+    361.78,
+    418.23,
+    397.46
+   ],
+   "areaPt2": 1478.17,
+   "balconies": [
+    [
+     407.4,
+     381.1,
+     421.6,
+     398.27
+    ]
+   ],
+   "areaAtGlobalScale": 47.86,
+   "scaleArea": 0.18318,
+   "counterDepthPt": null,
+   "counterDepthM": null,
+   "scaleCounter": null,
+   "flags": [
+    "no kitchen counter found"
+   ],
+   "svg": "data/apt-68.svg"
+  },
+  {
+   "apt": 69,
+   "name": "Drake",
+   "type": "1-Bed",
+   "m2": 50.8,
+   "ft2": 547,
+   "poly": [
+    [
+     371.84,
+     398.53
+    ],
+    [
+     418.2,
+     398.53
+    ],
+    [
+     418.2,
+     435.31
+    ],
+    [
+     371.84,
+     435.31
+    ]
+   ],
+   "bbox": [
+    371.84,
+    398.53,
+    418.2,
+    435.31
+   ],
+   "areaPt2": 1528.19,
+   "balconies": [
+    [
+     408.07,
+     417.84,
+     422.27,
+     435.59
+    ]
+   ],
+   "areaAtGlobalScale": 49.48,
+   "scaleArea": 0.18232,
+   "counterDepthPt": 3.389,
+   "counterDepthM": 0.61,
+   "scaleCounter": 0.17704,
+   "flags": [],
+   "svg": "data/apt-69.svg"
+  },
+  {
+   "apt": 70,
+   "name": "Drake",
+   "type": "1-Bed",
+   "m2": 50.8,
+   "ft2": 547,
+   "poly": [
+    [
+     371.49,
+     435.86
+    ],
+    [
+     418.37,
+     435.86
+    ],
+    [
+     418.37,
+     472.29
+    ],
+    [
+     371.49,
+     472.29
+    ]
+   ],
+   "bbox": [
+    371.49,
+    435.86,
+    418.37,
+    472.29
+   ],
+   "areaPt2": 1525.64,
+   "balconies": [
+    [
+     408.08,
+     454.6,
+     422.28,
+     472.88
+    ]
+   ],
+   "areaAtGlobalScale": 49.39,
+   "scaleArea": 0.18248,
+   "counterDepthPt": 3.389,
+   "counterDepthM": 0.61,
+   "scaleCounter": 0.17704,
+   "flags": [],
+   "svg": "data/apt-70.svg"
+  },
+  {
+   "apt": 71,
+   "name": "Drake",
+   "type": "1-Bed",
+   "m2": 50.8,
+   "ft2": 547,
+   "poly": [
+    [
+     370.74,
+     473.28
+    ],
+    [
+     418.76,
+     473.28
+    ],
+    [
+     418.76,
+     509.7
+    ],
+    [
+     370.74,
+     509.7
+    ]
+   ],
+   "bbox": [
+    370.74,
+    473.28,
+    418.76,
+    509.7
+   ],
+   "areaPt2": 1559.35,
+   "balconies": [
+    [
+     408.07,
+     491.96,
+     422.27,
+     510.21
+    ]
+   ],
+   "areaAtGlobalScale": 50.49,
+   "scaleArea": 0.18049,
+   "counterDepthPt": 3.389,
+   "counterDepthM": 0.61,
+   "scaleCounter": 0.17704,
+   "flags": [],
+   "svg": "data/apt-71.svg"
+  },
+  {
+   "apt": 72,
+   "name": "Drake",
+   "type": "1-Bed",
+   "m2": 48.3,
+   "ft2": 520,
+   "poly": [
+    [
+     370.74,
+     510.13
+    ],
+    [
+     418.2,
+     510.13
+    ],
+    [
+     418.2,
+     545.5
+    ],
+    [
+     370.74,
+     545.5
+    ]
+   ],
+   "bbox": [
+    370.74,
+    510.13,
+    418.2,
+    545.5
+   ],
+   "areaPt2": 1504.02,
+   "balconies": [
+    [
+     407.49,
+     529.22,
+     421.68,
+     546.39
+    ]
+   ],
+   "areaAtGlobalScale": 48.69,
+   "scaleArea": 0.1792,
+   "counterDepthPt": 3.389,
+   "counterDepthM": 0.61,
+   "scaleCounter": 0.17704,
+   "flags": [],
+   "svg": "data/apt-72.svg"
+  },
+  {
+   "apt": 73,
+   "name": "Sparrow",
+   "type": "2-Bed",
+   "m2": 87.5,
+   "ft2": 942,
+   "poly": [
+    [
+     408.21,
+     546.19
+    ],
+    [
+     370.97,
+     546.19
+    ],
+    [
+     370.97,
+     536.87
+    ],
+    [
+     359.69,
+     536.87
+    ],
+    [
+     359.69,
+     559.94
+    ],
+    [
+     314.32,
+     559.94
+    ],
+    [
+     314.32,
+     581.36
+    ],
+    [
+     359.69,
+     581.36
+    ],
+    [
+     370.97,
+     581.36
+    ],
+    [
+     407.91,
+     581.36
+    ],
+    [
+     407.91,
+     568.05
+    ],
+    [
+     408.21,
+     568.05
+    ]
+   ],
+   "bbox": [
+    314.32,
+    536.87,
+    408.21,
+    581.36
+   ],
+   "areaPt2": 2778.95,
+   "balconies": [],
+   "areaAtGlobalScale": 89.97,
+   "scaleArea": 0.17745,
+   "counterDepthPt": 3.905,
+   "counterDepthM": 0.703,
+   "scaleCounter": 0.15365,
+   "flags": [
+    "counter scale deviates -14.6% from area scale"
+   ],
+   "svg": "data/apt-73.svg"
+  },
+  {
+   "apt": 74,
+   "name": "Martin",
+   "type": "2-Bed",
+   "m2": 76.8,
+   "ft2": 827,
+   "poly": [
+    [
+     352.22,
+     509.23
+    ],
+    [
+     352.22,
+     505.65
+    ],
+    [
+     314.53,
+     505.65
+    ],
+    [
+     314.53,
+     558.76
+    ],
+    [
+     344.16,
+     558.76
+    ],
+    [
+     344.16,
+     559.54
+    ],
+    [
+     359.57,
+     559.54
+    ],
+    [
+     359.57,
+     509.23
+    ]
+   ],
+   "bbox": [
+    314.53,
+    505.65,
+    359.57,
+    559.54
+   ],
+   "areaPt2": 2377.44,
+   "balconies": [],
+   "areaAtGlobalScale": 76.97,
+   "scaleArea": 0.17973,
+   "counterDepthPt": 3.847,
+   "counterDepthM": 0.692,
+   "scaleCounter": 0.15597,
+   "flags": [
+    "counter scale deviates -13.3% from area scale"
+   ],
+   "svg": "data/apt-74.svg"
+  },
+  {
+   "apt": 75,
+   "name": "Starling",
+   "type": "2-Bed",
+   "m2": 85.9,
+   "ft2": 925,
+   "poly": [
+    [
+     358.99,
+     478.08
+    ],
+    [
+     355.24,
+     478.08
+    ],
+    [
+     353.43,
+     478.08
+    ],
+    [
+     324.65,
+     478.08
+    ],
+    [
+     324.65,
+     460.5
+    ],
+    [
+     275.26,
+     460.5
+    ],
+    [
+     275.26,
+     493.98
+    ],
+    [
+     315.11,
+     493.98
+    ],
+    [
+     315.11,
+     504.24
+    ],
+    [
+     355.24,
+     504.24
+    ],
+    [
+     355.24,
+     494.15
+    ],
+    [
+     358.99,
+     494.15
+    ]
+   ],
+   "bbox": [
+    275.26,
+    460.5,
+    358.99,
+    504.24
+   ],
+   "areaPt2": 2611.64,
+   "balconies": [],
+   "areaAtGlobalScale": 84.55,
+   "scaleArea": 0.18136,
+   "counterDepthPt": null,
+   "counterDepthM": null,
+   "scaleCounter": null,
+   "flags": [
+    "no kitchen counter found"
+   ],
+   "svg": "data/apt-75.svg"
+  },
+  {
+   "apt": 143,
+   "name": "Drake",
+   "type": "1-Bed",
+   "m2": 48.4,
+   "ft2": 521,
+   "poly": [
+    [
+     274.51,
+     698.08
+    ],
+    [
+     314.12,
+     698.08
+    ],
+    [
+     314.12,
+     736.55
+    ],
+    [
+     274.51,
+     736.55
+    ]
+   ],
+   "bbox": [
+    274.51,
+    698.08,
+    314.12,
+    736.55
+   ],
+   "areaPt2": 1523.79,
+   "balconies": [],
+   "areaAtGlobalScale": 49.33,
+   "scaleArea": 0.17822,
+   "counterDepthPt": 3.352,
+   "counterDepthM": 0.603,
+   "scaleCounter": 0.179,
+   "flags": [],
+   "svg": "data/apt-143.svg"
+  },
+  {
+   "apt": 144,
+   "name": "Wren",
+   "type": "Studio",
+   "m2": 38.0,
+   "ft2": 409,
+   "poly": [
+    [
+     247.97,
+     698.08
+    ],
+    [
+     273.84,
+     698.08
+    ],
+    [
+     273.84,
+     743.02
+    ],
+    [
+     247.97,
+     743.02
+    ]
+   ],
+   "bbox": [
+    247.97,
+    698.08,
+    273.84,
+    743.02
+   ],
+   "areaPt2": 1162.25,
+   "balconies": [],
+   "areaAtGlobalScale": 37.63,
+   "scaleArea": 0.18082,
+   "counterDepthPt": 3.258,
+   "counterDepthM": 0.586,
+   "scaleCounter": 0.18416,
+   "flags": [],
+   "svg": "data/apt-144.svg"
+  },
+  {
+   "apt": 145,
+   "name": "Wren",
+   "type": "Studio",
+   "m2": 37.7,
+   "ft2": 406,
+   "poly": [
+    [
+     221.11,
+     697.63
+    ],
+    [
+     247.63,
+     697.63
+    ],
+    [
+     247.63,
+     743.02
+    ],
+    [
+     221.11,
+     743.02
+    ]
+   ],
+   "bbox": [
+    221.11,
+    697.63,
+    247.63,
+    743.02
+   ],
+   "areaPt2": 1203.47,
+   "balconies": [],
+   "areaAtGlobalScale": 38.96,
+   "scaleArea": 0.17699,
+   "counterDepthPt": 3.528,
+   "counterDepthM": 0.635,
+   "scaleCounter": 0.17007,
+   "flags": [
+    "counter scale deviates -5.5% from area scale"
+   ],
+   "svg": "data/apt-145.svg"
+  },
+  {
+   "apt": 146,
+   "name": "Lark",
+   "type": "2-Bed",
+   "m2": 82.3,
+   "ft2": 886,
+   "poly": [
+    [
+     219.77,
+     702.26
+    ],
+    [
+     214.71,
+     702.26
+    ],
+    [
+     214.71,
+     697.5
+    ],
+    [
+     196.17,
+     697.5
+    ],
+    [
+     196.17,
+     696.61
+    ],
+    [
+     164.1,
+     696.61
+    ],
+    [
+     164.1,
+     742.81
+    ],
+    [
+     196.17,
+     742.81
+    ],
+    [
+     196.17,
+     742.57
+    ],
+    [
+     219.77,
+     742.57
+    ]
+   ],
+   "bbox": [
+    164.1,
+    696.61,
+    219.77,
+    742.81
+   ],
+   "areaPt2": 2521.31,
+   "balconies": [],
+   "areaAtGlobalScale": 81.63,
+   "scaleArea": 0.18067,
+   "counterDepthPt": 3.258,
+   "counterDepthM": 0.586,
+   "scaleCounter": 0.18416,
+   "flags": [],
+   "svg": "data/apt-146.svg"
+  },
+  {
+   "apt": 147,
+   "name": "Wagtail",
+   "type": "2-Bed",
+   "m2": 80.5,
+   "ft2": 866,
+   "poly": [
+    [
+     211.99,
+     639.79
+    ],
+    [
+     196.43,
+     639.79
+    ],
+    [
+     190.61,
+     639.79
+    ],
+    [
+     164.69,
+     639.79
+    ],
+    [
+     164.69,
+     695.45
+    ],
+    [
+     196.43,
+     695.45
+    ],
+    [
+     196.43,
+     685.68
+    ],
+    [
+     211.99,
+     685.68
+    ]
+   ],
+   "bbox": [
+    164.69,
+    639.79,
+    211.99,
+    695.45
+   ],
+   "areaPt2": 2480.42,
+   "balconies": [],
+   "areaAtGlobalScale": 80.31,
+   "scaleArea": 0.18015,
+   "counterDepthPt": 3.258,
+   "counterDepthM": 0.586,
+   "scaleCounter": 0.18416,
+   "flags": [],
+   "svg": "data/apt-147.svg"
+  },
+  {
+   "apt": 148,
+   "name": "Swift",
+   "type": "2-Bed",
+   "m2": 77.5,
+   "ft2": 834,
+   "poly": [
+    [
+     266.81,
+     640.25
+    ],
+    [
+     213.42,
+     640.25
+    ],
+    [
+     213.42,
+     670.06
+    ],
+    [
+     213.09,
+     670.06
+    ],
+    [
+     213.09,
+     685.51
+    ],
+    [
+     260.18,
+     685.51
+    ],
+    [
+     260.18,
+     681.09
+    ],
+    [
+     266.81,
+     681.09
+    ]
+   ],
+   "bbox": [
+    213.09,
+    640.25,
+    266.81,
+    685.51
+   ],
+   "areaPt2": 2392.41,
+   "balconies": [],
+   "areaAtGlobalScale": 77.46,
+   "scaleArea": 0.17998,
+   "counterDepthPt": 3.242,
+   "counterDepthM": 0.583,
+   "scaleCounter": 0.18507,
+   "flags": [],
+   "svg": "data/apt-148.svg"
+  },
+  {
+   "apt": 149,
+   "name": "Martin",
+   "type": "2-Bed",
+   "m2": 76.4,
+   "ft2": 822,
+   "poly": [
+    [
+     313.73,
+     616.04
+    ],
+    [
+     358.99,
+     616.04
+    ],
+    [
+     358.99,
+     668.32
+    ],
+    [
+     313.73,
+     668.32
+    ]
+   ],
+   "bbox": [
+    313.73,
+    616.04,
+    358.99,
+    668.32
+   ],
+   "areaPt2": 2366.24,
+   "balconies": [],
+   "areaAtGlobalScale": 76.61,
+   "scaleArea": 0.17969,
+   "counterDepthPt": null,
+   "counterDepthM": null,
+   "scaleCounter": null,
+   "flags": [
+    "no kitchen counter found"
+   ],
+   "svg": "data/apt-149.svg"
+  },
+  {
+   "apt": 150,
+   "name": "Heron",
+   "type": "2-Bed",
+   "m2": 84.4,
+   "ft2": 908,
+   "poly": [
+    [
+     407.7,
+     582.33
+    ],
+    [
+     371.48,
+     582.33
+    ],
+    [
+     371.48,
+     582.18
+    ],
+    [
+     314.75,
+     582.18
+    ],
+    [
+     314.75,
+     615.31
+    ],
+    [
+     371.48,
+     615.31
+    ],
+    [
+     371.48,
+     611.57
+    ],
+    [
+     407.7,
+     611.57
+    ]
+   ],
+   "bbox": [
+    314.75,
+    582.18,
+    407.7,
+    615.31
+   ],
+   "areaPt2": 2630.07,
+   "balconies": [
+    [
+     395.97,
+     582.91,
+     406.86,
+     611.24
+    ]
+   ],
+   "areaAtGlobalScale": 85.15,
+   "scaleArea": 0.17914,
+   "counterDepthPt": null,
+   "counterDepthM": null,
+   "scaleCounter": null,
+   "flags": [
+    "no kitchen counter found"
+   ],
+   "svg": "data/apt-150.svg"
+  },
+  {
+   "apt": 151,
+   "name": "Lark",
+   "type": "2-Bed",
+   "m2": 81.6,
+   "ft2": 878,
+   "poly": [
+    [
+     407.7,
+     652.67
+    ],
+    [
+     407.7,
+     612.88
+    ],
+    [
+     371.71,
+     612.88
+    ],
+    [
+     371.71,
+     669.13
+    ],
+    [
+     375.04,
+     669.13
+    ],
+    [
+     375.04,
+     677.46
+    ],
+    [
+     419.74,
+     677.46
+    ],
+    [
+     419.74,
+     652.67
+    ]
+   ],
+   "bbox": [
+    371.71,
+    612.88,
+    419.74,
+    677.46
+   ],
+   "areaPt2": 2594.9,
+   "balconies": [],
+   "areaAtGlobalScale": 84.01,
+   "scaleArea": 0.17733,
+   "counterDepthPt": null,
+   "counterDepthM": null,
+   "scaleCounter": null,
+   "flags": [
+    "no kitchen counter found"
+   ],
+   "svg": "data/apt-151.svg"
+  },
+  {
+   "apt": 152,
+   "name": "Kingfisher",
+   "type": "3-Bed",
+   "m2": 96.3,
+   "ft2": 1037,
+   "poly": [
+    [
+     375.67,
+     678.04
+    ],
+    [
+     375.67,
+     696.1
+    ],
+    [
+     371.48,
+     696.1
+    ],
+    [
+     371.48,
+     741.71
+    ],
+    [
+     375.67,
+     741.71
+    ],
+    [
+     375.67,
+     742.18
+    ],
+    [
+     419.54,
+     742.18
+    ],
+    [
+     419.54,
+     678.04
+    ]
+   ],
+   "bbox": [
+    371.48,
+    678.04,
+    419.54,
+    742.18
+   ],
+   "areaPt2": 3004.98,
+   "balconies": [],
+   "areaAtGlobalScale": 97.29,
+   "scaleArea": 0.17902,
+   "counterDepthPt": 3.258,
+   "counterDepthM": 0.586,
+   "scaleCounter": 0.18416,
+   "flags": [],
+   "svg": "data/apt-152.svg"
+  },
+  {
+   "apt": 153,
+   "name": "Wagtail",
+   "type": "2-Bed",
+   "m2": 79.6,
+   "ft2": 857,
+   "poly": [
+    [
+     330.78,
+     698.08
+    ],
+    [
+     330.78,
+     700.75
+    ],
+    [
+     326.32,
+     700.75
+    ],
+    [
+     326.32,
+     697.63
+    ],
+    [
+     315.04,
+     697.63
+    ],
+    [
+     315.04,
+     741.71
+    ],
+    [
+     326.32,
+     741.71
+    ],
+    [
+     326.32,
+     741.49
+    ],
+    [
+     330.78,
+     741.49
+    ],
+    [
+     330.78,
+     742.81
+    ],
+    [
+     371.24,
+     742.81
+    ],
+    [
+     371.24,
+     698.08
+    ]
+   ],
+   "bbox": [
+    315.04,
+    697.63,
+    371.24,
+    742.81
+   ],
+   "areaPt2": 2488.54,
+   "balconies": [],
+   "areaAtGlobalScale": 80.57,
+   "scaleArea": 0.17885,
+   "counterDepthPt": 3.347,
+   "counterDepthM": 0.602,
+   "scaleCounter": 0.17927,
+   "flags": [],
+   "svg": "data/apt-153.svg"
+  }
+ ]
+}
