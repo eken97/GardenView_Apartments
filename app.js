@@ -649,8 +649,6 @@
       const id = e.target.closest(".item").dataset.id;
       const it = items.find((i) => i.id === id);
       selected = id;
-      // bring to front
-      items = items.filter((i) => i !== it).concat(it);
       drag = { mode: "move", it, p0: p, x0: it.x, y0: it.y, moved: false };
       renderItems();
     } else if (tool === "measure") {
@@ -768,6 +766,8 @@
     } else if (k === "Enter" && draft) { finishPoly(); }
     else if ((k === "Delete" || k === "Backspace") && it) { e.preventDefault(); removeSelected(); }
     else if ((k === "r" || k === "R") && it && !e.ctrlKey && !e.metaKey) { it.rot = (it.rot + (e.shiftKey ? 270 : 90)) % 360; changed(); }
+    else if ((k === "]" || k === "[") && it) { reorder(k === "]" ? (e.shiftKey ? Infinity : 1) : (e.shiftKey ? -Infinity : -1)); }
+    else if ((k === "}" || k === "{") && it) { reorder(k === "}" ? Infinity : -Infinity); }
     else if ((k === "d" || k === "D") && (e.ctrlKey || e.metaKey) && it) { e.preventDefault(); duplicate(); }
     else if ((k === "f" || k === "F") && !e.ctrlKey && !e.metaKey && it && it.pts) { mirror(); }
     else if (k.startsWith("Arrow") && it) {
@@ -838,6 +838,20 @@
   }
   $("#del").addEventListener("click", removeSelected);
 
+  // move selected item in draw order: -1 back, +1 forward, -Infinity to back, Infinity to front
+  function reorder(d) {
+    const i = items.findIndex((x) => x.id === selected);
+    if (i < 0) return;
+    const j = Math.max(0, Math.min(items.length - 1, d === Infinity ? items.length - 1 : d === -Infinity ? 0 : i + d));
+    if (j === i) return;
+    const [it] = items.splice(i, 1);
+    items.splice(j, 0, it);
+    changed();
+  }
+  $("#to-back").addEventListener("click", () => reorder(-Infinity));
+  $("#back-1").addEventListener("click", () => reorder(-1));
+  $("#fwd-1").addEventListener("click", () => reorder(1));
+  $("#to-front").addEventListener("click", () => reorder(Infinity));
   function duplicate() {
     const it = items.find((i) => i.id === selected);
     if (!it) return;

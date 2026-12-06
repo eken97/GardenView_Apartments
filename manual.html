@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Floor Planner – Quick Guide</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  @page { size: A4; margin: 14mm; }
+  * { box-sizing: border-box; }
+  body { font: 14px/1.4 system-ui, "Segoe UI", Arial, sans-serif; color: #1c2430; max-width: 780px; margin: 0 auto; padding: 24px; }
+  h1 { font-size: 22px; margin: 0 0 2px; color: #1f6b4a; text-transform: uppercase; letter-spacing: .02em; }
+  .sub { margin: 0 0 16px; color: #5b6676; }
+  h2 { font-size: 14px; margin: 16px 0 6px; padding-bottom: 3px; border-bottom: 2px solid #1f6b4a; text-transform: uppercase; letter-spacing: .04em; }
+  ol, ul { margin: 0; padding-left: 20px; }
+  li { margin: 2px 0; }
+  table { border-collapse: collapse; width: 100%; }
+  td, th { border: 1px solid #d5dae2; padding: 4px 8px; text-align: left; }
+  th { background: #f1f4f8; }
+  kbd { background: #f1f4f8; border: 1px solid #c3cad6; border-radius: 3px; padding: 0 5px; font: 12px ui-monospace, Consolas, monospace; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; }
+  .note { margin-top: 16px; font-size: 12px; color: #5b6676; }
+  @media print { body { padding: 0; } }
+  @media (max-width: 600px) { .cols { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<h1>Floor Planner</h1>
+<p class="sub">Quick guide – Blackrock Villas, first floor</p>
+
+<h2>1. Start</h2>
+<ol>
+  <li>Click an apartment on the plan.</li>
+  <li>Use <b>← All apartments</b> to go back.</li>
+</ol>
+
+<h2>2. Add furniture</h2>
+<ol>
+  <li>Click an item in the <b>Furniture</b> list.</li>
+  <li>Or open <b>Custom item</b>. Pick a shape, enter the size in cm, click <b>Add</b>.</li>
+  <li>For other shapes, use <b>Draw shape</b>. Click the corners. Double-click to finish.</li>
+</ol>
+
+<h2>3. Move and change</h2>
+<ol>
+  <li>Click an item to select it.</li>
+  <li>Drag the item to move it. Hold <kbd>Alt</kbd> to move without snapping.</li>
+  <li>Drag the round handle to rotate. Hold <kbd>Shift</kbd> for any angle.</li>
+  <li>Use <b>Selected item</b> to change name, size, angle and colour.</li>
+  <li>Use <b>To back</b>, <b>Back</b>, <b>Forward</b> or <b>To front</b> to set which item is on top. Example: put a carpet at the back, then a sofa on it.</li>
+  <li>Use <b>Rotate 90°</b>, <b>Mirror</b>, <b>Duplicate</b> or <b>Delete</b>.</li>
+</ol>
+
+<h2>4. Measure</h2>
+<ol>
+  <li>Click <b>Measure</b>.</li>
+  <li>Drag between two points. Hold <kbd>Shift</kbd> for a straight line.</li>
+  <li>Press <kbd>Esc</kbd> to stop.</li>
+</ol>
+
+<h2>5. View and save</h2>
+<ul>
+  <li>Drag empty space to pan. Scroll to zoom. Click <b>Fit</b> to reset.</li>
+  <li><b>Grid</b>: show or hide the 50 cm grid.</li>
+  <li><b>Fade brochure furniture</b>: dim the drawn furniture. Kitchen and bath fittings stay visible.</li>
+  <li><b>Export PNG</b>: save the plan as a picture.</li>
+  <li><b>Clear</b>: remove all your furniture.</li>
+  <li>Your layout saves automatically in this browser.</li>
+</ul>
+
+<h2>Keys</h2>
+<table>
+  <tr><th>Key</th><th>Action</th><th>Key</th><th>Action</th></tr>
+  <tr><td><kbd>V</kbd></td><td>Select</td><td><kbd>R</kbd></td><td>Rotate 90°</td></tr>
+  <tr><td><kbd>M</kbd></td><td>Measure</td><td><kbd>F</kbd></td><td>Mirror</td></tr>
+  <tr><td><kbd>P</kbd></td><td>Draw shape</td><td><kbd>Ctrl</kbd>+<kbd>D</kbd></td><td>Duplicate</td></tr>
+  <tr><td><kbd>Del</kbd></td><td>Delete</td><td><kbd>←↑↓→</kbd></td><td>Nudge 1 cm (<kbd>Shift</kbd> = 10 cm)</td></tr>
+  <tr><td><kbd>Esc</kbd></td><td>Cancel / deselect</td><td><kbd>Enter</kbd></td><td>Finish shape</td></tr>
+  <tr><td><kbd>[</kbd> <kbd>]</kbd></td><td>Back / forward</td><td><kbd>Shift</kbd>+<kbd>[</kbd> <kbd>]</kbd></td><td>To back / to front</td></tr>
+</table>
+
+<p class="note">Plans are indicative only. Check all sizes on site before you buy.</p>
+</body>
+</html>
