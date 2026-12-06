@@ -5,67 +5,79 @@
 <title>Floor Planner – Quick Guide</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
-  @page { size: A4; margin: 14mm; }
+  @page { size: A4; margin: 10mm; }
   * { box-sizing: border-box; }
-  body { font: 14px/1.4 system-ui, "Segoe UI", Arial, sans-serif; color: #1c2430; max-width: 780px; margin: 0 auto; padding: 24px; }
+  body { font: 12px/1.3 system-ui, "Segoe UI", Arial, sans-serif; color: #1c2430; max-width: 780px; margin: 0 auto; padding: 24px; }
   h1 { font-size: 22px; margin: 0 0 2px; color: #1f6b4a; text-transform: uppercase; letter-spacing: .02em; }
-  .sub { margin: 0 0 16px; color: #5b6676; }
-  h2 { font-size: 14px; margin: 16px 0 6px; padding-bottom: 3px; border-bottom: 2px solid #1f6b4a; text-transform: uppercase; letter-spacing: .04em; }
+  .sub { margin: 0 0 8px; color: #5b6676; }
+  h2 { font-size: 13px; margin: 9px 0 4px; padding-bottom: 3px; border-bottom: 2px solid #1f6b4a; text-transform: uppercase; letter-spacing: .04em; }
   ol, ul { margin: 0; padding-left: 20px; }
-  li { margin: 2px 0; }
+  li { margin: 1px 0; }
   table { border-collapse: collapse; width: 100%; }
   td, th { border: 1px solid #d5dae2; padding: 4px 8px; text-align: left; }
   th { background: #f1f4f8; }
   kbd { background: #f1f4f8; border: 1px solid #c3cad6; border-radius: 3px; padding: 0 5px; font: 12px ui-monospace, Consolas, monospace; }
   .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; }
-  .note { margin-top: 16px; font-size: 12px; color: #5b6676; }
-  @media print { body { padding: 0; } }
-  @media (max-width: 600px) { .cols { grid-template-columns: 1fr; } }
+  .shots { display: grid; grid-template-columns: 1fr 2fr;  gap: 10px; align-items: start; }
+  figure { margin: 0; } img { width: 100%; border: 1px solid #c3cad6; display: block; }
+  figcaption { font-size: 11px; color: #5b6676; margin-top: 3px; line-height: 1.35; } figcaption b { color: #d6336c; }
+  .txt { columns: 2; column-gap: 28px; } .txt h2 { break-after: avoid; }
+  .note { margin-top: 8px; font-size: 12px; color: #5b6676; }
+  @media print { body { padding: 0; max-width: none; zoom: .93; } }
+  @media (max-width: 700px) { .txt { columns: 1; } .shots { grid-template-columns: 1fr; } .cols { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
 <h1>Floor Planner</h1>
-<p class="sub">Quick guide – Blackrock Villas, first floor</p>
+<p class="sub">Quick guide – Blackrock Villas, first floor. Plans are indicative only. Check all sizes on site before you buy.</p>
 
-<h2>1. Start</h2>
+<div class="shots">
+  <figure class="s1"><img src="manual/overview.png" alt="Apartment list screen"><figcaption><b>A</b> Plan – click an apartment &nbsp; <b>B</b> List – click a name</figcaption></figure>
+  <figure class="s2"><img src="manual/planner.png" alt="Planner screen"><figcaption><b>1</b> Back &nbsp; <b>2</b> Tools &nbsp; <b>3</b> View options &nbsp; <b>4</b> Fit / Export / Clear &nbsp; <b>5</b> Furniture list &nbsp; <b>6</b> Plan &nbsp; <b>7</b> Selected item &nbsp; <b>8</b> Draw order &nbsp; <b>9</b> Rotate / Duplicate / Delete</figcaption></figure>
+</div>
+
+<div class="txt">
+<h2 style="margin-top:0">1. Start</h2>
 <ol>
-  <li>Click an apartment on the plan.</li>
-  <li>Use <b>← All apartments</b> to go back.</li>
+  <li>Click an apartment on the plan (<b>A</b>) or in the list (<b>B</b>).</li>
+  <li>Use <b>← All apartments</b> (<b>1</b>) to go back.</li>
 </ol>
 
 <h2>2. Add furniture</h2>
 <ol>
-  <li>Click an item in the <b>Furniture</b> list.</li>
+  <li>Click an item in the <b>Furniture</b> list (<b>5</b>).</li>
   <li>Or open <b>Custom item</b>. Pick a shape, enter the size in cm, click <b>Add</b>.</li>
   <li>For other shapes, use <b>Draw shape</b>. Click the corners. Double-click to finish.</li>
 </ol>
 
 <h2>3. Move and change</h2>
 <ol>
-  <li>Click an item to select it.</li>
+  <li>Click an item on the plan (<b>6</b>) to select it.</li>
   <li>Drag the item to move it. Hold <kbd>Alt</kbd> to move without snapping.</li>
   <li>Drag the round handle to rotate. Hold <kbd>Shift</kbd> for any angle.</li>
-  <li>Use <b>Selected item</b> to change name, size, angle and colour.</li>
-  <li>Use <b>To back</b>, <b>Back</b>, <b>Forward</b> or <b>To front</b> to set which item is on top. Example: put a carpet at the back, then a sofa on it.</li>
-  <li>Use <b>Rotate 90°</b>, <b>Mirror</b>, <b>Duplicate</b> or <b>Delete</b>.</li>
+  <li>Use <b>Selected item</b> (<b>7</b>) to change name, size, angle and colour.</li>
+  <li>Use <b>To back</b>, <b>Back</b>, <b>Forward</b> or <b>To front</b> (<b>8</b>) to set which item is on top. Example: put a carpet at the back, then a sofa on it.</li>
+  <li>Use <b>Rotate 90°</b> (<b>9</b>), <b>Mirror</b>, <b>Duplicate</b> or <b>Delete</b>.</li>
 </ol>
 
 <h2>4. Measure</h2>
 <ol>
-  <li>Click <b>Measure</b>.</li>
+  <li>Click <b>Measure</b> (<b>2</b>).</li>
   <li>Drag between two points. Hold <kbd>Shift</kbd> for a straight line.</li>
   <li>Press <kbd>Esc</kbd> to stop.</li>
 </ol>
 
 <h2>5. View and save</h2>
 <ul>
-  <li>Drag empty space to pan. Scroll to zoom. Click <b>Fit</b> to reset.</li>
-  <li><b>Grid</b>: show or hide the 50 cm grid.</li>
-  <li><b>Fade brochure furniture</b>: dim the drawn furniture. Kitchen and bath fittings stay visible.</li>
-  <li><b>Export PNG</b>: save the plan as a picture.</li>
-  <li><b>Clear</b>: remove all your furniture.</li>
+  <li>Drag empty space to pan. Scroll to zoom. Click <b>Fit</b> (<b>4</b>) to reset.</li>
+  <li><b>Grid</b> (<b>3</b>): show or hide the 50 cm grid.</li>
+  <li><b>Fade brochure furniture</b> (<b>3</b>): dim the drawn furniture. Kitchen and bath fittings stay visible.</li>
+  <li><b>Export PNG</b> (<b>4</b>): save the plan as a picture.</li>
+  <li><b>Clear</b> (<b>4</b>): remove all your furniture.</li>
   <li>Your layout saves automatically in this browser.</li>
 </ul>
+
+</div>
 
 <h2>Keys</h2>
 <table>
@@ -78,6 +90,5 @@
   <tr><td><kbd>[</kbd> <kbd>]</kbd></td><td>Back / forward</td><td><kbd>Shift</kbd>+<kbd>[</kbd> <kbd>]</kbd></td><td>To back / to front</td></tr>
 </table>
 
-<p class="note">Plans are indicative only. Check all sizes on site before you buy.</p>
 </body>
 </html>

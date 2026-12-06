@@ -128,3 +128,5 @@ form label b { color: var(--accent); }
   .catalog { width: 190px; }
   .props { display: none; }
 }
+.row.btns.order { gap: 4px; flex-wrap: nowrap; }
+.row.btns.order .btn { flex: 1; padding-left: 4px; padding-right: 4px; font-size: 12px; white-space: nowrap; }
