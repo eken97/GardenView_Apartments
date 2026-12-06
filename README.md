@@ -16,8 +16,10 @@ python -m http.server
 Open <http://localhost:8000>. On GitHub Pages it works as is (serve the repository root).
 
 - Overview: click a unit (filter by type with the legend).
-- Close-up: add furniture from the list or a custom rectangle (width × depth in cm), or
-  *Draw shape* for any outline. Drag to move (5 cm snap, Alt = free), drag the round
+- Close-up: add furniture from the list, a custom item (rectangle, L-shape, U-shape or
+  round, sizes in cm; *Mirror* / `F` flips L-shapes left-right), or *Draw shape* for any
+  outline. *Fade brochure furniture* (on by default) lightens the brochure's loose
+  furniture; built-in kitchen and bathroom fittings stay clear. Drag to move (5 cm snap, Alt = free), drag the round
   handle to rotate (15° steps, Shift = free), `R` rotate 90°, arrows nudge 1 cm
   (Shift 10 cm), `Ctrl+D` duplicate, `Del` delete. *Measure* shows distances.
 - Layouts are saved per apartment in the browser (localStorage). *Export PNG* saves an image.

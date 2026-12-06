@@ -39,7 +39,8 @@
     bed: "#c9d7f2", sofa: "#e7c9a9", cornersofa: "#e7c9a9", chair: "#d9c6e8", table: "#e9dcc4", roundtable: "#e9dcc4",
     tv: "#cfd3da", storage: "#d8cbb8", wardrobe: "#d8cbb8", counter: "#e3e6ea", sink: "#e3e6ea", hob: "#e3e6ea",
     fridge: "#e3e6ea", washer: "#e3e6ea", bath: "#dff0f7", shower: "#dff0f7", wc: "#ffffff", basin: "#ffffff",
-    rug: "#f1e3d3", plant: "#bfe0b0", custom: "#ffd8b0", poly: "#ffd8b0",
+    rug: "#f1e3d3", plant: "#bfe0b0", custom: "#ffd8b0", poly: "#ffd8b0", lshape: "#ffd8b0", ushape: "#ffd8b0",
+    oval: "#ffd8b0",
   };
 
   // ---------- helpers ----------
@@ -59,9 +60,9 @@
   // ---------- state ----------
   let DATA = null;
   const svgCache = new Map();
-  const prefs = Object.assign({ grid: true, fade: false, labels: true, types: TYPE_ORDER.slice() },
-    JSON.parse(localStorage.getItem(STORE + "prefs") || "{}"));
-  const savePrefs = () => localStorage.setItem(STORE + "prefs", JSON.stringify(prefs));
+  const prefs = Object.assign({ grid: true, fade: true, labels: true, types: TYPE_ORDER.slice() },
+    JSON.parse(localStorage.getItem(STORE + "prefs2") || "{}"));
+  const savePrefs = () => localStorage.setItem(STORE + "prefs2", JSON.stringify(prefs));
 
   let apt = null;        // current apartment record
   let items = [];        // furniture of current apartment
@@ -332,19 +333,103 @@
       }
       host.appendChild(g);
     }
-    $("#custom-rect").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const f = new FormData(e.target);
-      const w = +f.get("w") / 100, d = +f.get("d") / 100;
-      if (!(w > 0 && d > 0)) return;
-      addItem(makeItem("custom", (f.get("label") || "Item").trim() || "Item", w, d));
+    const cf = $("#custom-shape");
+    const readCustom = () => {
+      const f = new FormData(cf);
+      return {
+        shape: f.get("shape"), label: (f.get("label") || "").trim(),
+        w: +f.get("w") / 100, d: +f.get("d") / 100, a: +f.get("a") / 100, b: +f.get("b") / 100,
+      };
+    };
+    const updateCustom = () => {
+      const c = readCustom();
+      const legs = c.shape === "lshape" || c.shape === "ushape";
+      $("#leg-fields").hidden = !legs;
+      const err = shapeError(c);
+      $("#shape-err").hidden = !err;
+      $("#shape-err").textContent = err || "";
+      drawPreview(c, err);
+    };
+    cf.addEventListener("input", updateCustom);
+    cf.addEventListener("change", (e) => {
+      if (e.target.name !== "shape") return;
+      // sensible starting sizes per shape (an L-shape defaults to a corner sofa)
+      const presets = { rect: [100, 60, "Item"], lshape: [250, 160, "L-shaped sofa"], ushape: [300, 200, "U-shaped sofa"], oval: [120, 120, "Round table"] };
+      const [w, d, name] = presets[e.target.value];
+      cf.w.value = w; cf.d.value = d;
+      if (["Item", "L-shaped sofa", "U-shaped sofa", "Round table"].includes(cf.label.value)) cf.label.value = name;
+      updateCustom();
     });
+    cf.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const c = readCustom();
+      if (shapeError(c)) return;
+      const kind = { rect: "custom", lshape: "lshape", ushape: "ushape", oval: "oval" }[c.shape];
+      const it = makeItem(kind, c.label || "Item", c.w, c.d);
+      if (kind === "lshape" || kind === "ushape") { it.a = c.a; it.b = c.b; it.pts = shapePts(it); }
+      addItem(it);
+    });
+    updateCustom();
+  }
+
+  // ---------- parametric shapes ----------
+  // L-shape: back arm along the top (depth A, full width W) + side arm on the right
+  // (width B, full depth D). U-shape: back arm + both side arms. Centred, before rotation.
+  function shapePts(it) {
+    const { w, d, a, b } = it, x0 = -w / 2, x1 = w / 2, y0 = -d / 2, y1 = d / 2;
+    let p;
+    if (it.kind === "lshape") p = [[x0, y0], [x1, y0], [x1, y1], [x1 - b, y1], [x1 - b, y0 + a], [x0, y0 + a]];
+    else p = [[x0, y0], [x1, y0], [x1, y1], [x1 - b, y1], [x1 - b, y0 + a], [x0 + b, y0 + a], [x0 + b, y1], [x0, y1]];
+    if (it.mirror) p = p.map(([x, y]) => [-x, y]).reverse();
+    return p.map(([x, y]) => [+x.toFixed(4), +y.toFixed(4)]);
+  }
+
+  function shapeError(c) {
+    const kind = c.shape || c.kind;
+    if (!(c.w >= 0.05 && c.w <= 10 && c.d >= 0.05 && c.d <= 10)) return "Width and depth must be 5–1000 cm.";
+    if (kind === "lshape" || kind === "ushape") {
+      if (!(c.a >= 0.05) || !(c.b >= 0.05)) return "A and B must be at least 5 cm.";
+      if (c.a >= c.d) return "Back A must be smaller than depth D.";
+      if (kind === "lshape" && c.b >= c.w) return "Side B must be smaller than width W.";
+      if (kind === "ushape" && 2 * c.b >= c.w) return "Two sides B must fit inside width W.";
+    }
+    return "";
+  }
+
+  function drawPreview(c, err) {
+    const svg = $("#shape-preview");
+    svg.replaceChildren();
+    if (err) return;
+    const s = Math.min(90 / c.w, 60 / c.d); // fit into the preview box
+    const W = c.w * s, D = c.d * s, x0 = -W / 2, y0 = -D / 2 - 4;
+    const st = { fill: "#ffd8b0", stroke: "#2b3447", "stroke-width": 1.2 };
+    if (c.shape === "oval") el("ellipse", Object.assign({ cx: 0, cy: y0 + D / 2, rx: W / 2, ry: D / 2 }, st), svg);
+    else if (c.shape === "rect") el("rect", Object.assign({ x: x0, y: y0, width: W, height: D }, st), svg);
+    else {
+      const pts = shapePts({ kind: c.shape, w: c.w, d: c.d, a: c.a, b: c.b });
+      el("polygon", Object.assign({ points: pts.map(([x, y]) => `${x * s},${y * s - 4}`).join(" ") }, st), svg);
+    }
+    const t = (x, y, s2, anchor) => {
+      const n = el("text", { x, y, "font-size": 9, "font-weight": 700, fill: "#e4572e", "text-anchor": anchor || "middle", "font-family": "Arial, sans-serif" }, svg);
+      n.textContent = s2;
+    };
+    const dim = { stroke: "#e4572e", "stroke-width": 0.8 };
+    el("line", Object.assign({ x1: x0, y1: y0 + D + 5, x2: x0 + W, y2: y0 + D + 5 }, dim), svg);
+    t(0, y0 + D + 14, "W");
+    el("line", Object.assign({ x1: x0 - 5, y1: y0, x2: x0 - 5, y2: y0 + D }, dim), svg);
+    t(x0 - 8, y0 + D / 2 + 3, "D", "end");
+    if (c.shape === "lshape" || c.shape === "ushape") {
+      const A = c.a * s, B = c.b * s;
+      t(x0 + (c.shape === "lshape" ? (W - B) / 2 : W / 2), y0 + A / 2 + 3, "A");
+      t(x0 + W - B / 2, y0 + A + (D - A) / 2 + 3, "B");
+    }
   }
 
   function makeItem(kind, label, w, d) {
     const it = { id: uid(), kind, label, w, d, x: 0, y: 0, rot: 0, color: KIND_COLOR[kind] || "#ffd8b0" };
-    if (kind === "cornersofa") {
-      it.pts = [[-w / 2, -d / 2], [w / 2, -d / 2], [w / 2, d / 2], [w / 2 - 0.9, d / 2], [w / 2 - 0.9, -d / 2 + 0.9], [-w / 2, -d / 2 + 0.9]];
+    if (kind === "cornersofa") { // catalogue corner sofa = L-shape with 90 cm arms
+      Object.assign(it, { kind: "lshape", a: 0.9, b: 0.9, color: KIND_COLOR.sofa });
+      it.pts = shapePts(it);
     }
     return it;
   }
@@ -386,7 +471,7 @@
         if (p) el("path", Object.assign({}, thin, { d: p }), g);
         break;
       }
-      case "cornersofa": case "poly": case "custompoly": {
+      case "cornersofa": case "poly": case "custompoly": case "lshape": case "ushape": {
         el("polygon", Object.assign({}, sw, { points: it.pts.map((q) => q.join(",")).join(" "), fill: c }), g);
         break;
       }
@@ -395,7 +480,7 @@
         el("rect", Object.assign({}, thin, { x: x + 0.03, y: y + 0.02, width: w - 0.06, height: Math.min(0.1, d * 0.2), rx: 0.03 }), g);
         break;
       }
-      case "roundtable": case "plant": {
+      case "roundtable": case "plant": case "oval": {
         el("ellipse", Object.assign({}, sw, { cx: 0, cy: 0, rx: w / 2, ry: d / 2, fill: c }), g);
         if (it.kind === "plant") el("circle", Object.assign({}, thin, { r: Math.min(w, d) * 0.22 }), g);
         break;
@@ -485,7 +570,7 @@
         class: "it-label", "text-anchor": "middle", "font-size": fs * 0.8, fill: "#4b556b", "font-family": "Arial, sans-serif",
         "pointer-events": "none", y: fs * 0.95,
       }, g);
-      t2.textContent = it.kind === "roundtable" || it.kind === "plant" ? `Ø${Math.round(it.w * 100)}` : `${Math.round(it.w * 100)}×${Math.round(it.d * 100)}`;
+      t2.textContent = ["roundtable", "plant", "oval"].includes(it.kind) && Math.abs(it.w - it.d) < 0.005 ? `Ø${Math.round(it.w * 100)}` : `${Math.round(it.w * 100)}×${Math.round(it.d * 100)}`;
     }
     renderOverlay();
     renderProps();
@@ -684,6 +769,7 @@
     else if ((k === "Delete" || k === "Backspace") && it) { e.preventDefault(); removeSelected(); }
     else if ((k === "r" || k === "R") && it && !e.ctrlKey && !e.metaKey) { it.rot = (it.rot + (e.shiftKey ? 270 : 90)) % 360; changed(); }
     else if ((k === "d" || k === "D") && (e.ctrlKey || e.metaKey) && it) { e.preventDefault(); duplicate(); }
+    else if ((k === "f" || k === "F") && !e.ctrlKey && !e.metaKey && it && it.pts) { mirror(); }
     else if (k.startsWith("Arrow") && it) {
       e.preventDefault();
       const s = e.shiftKey ? 0.1 : 0.01;
@@ -709,6 +795,10 @@
     form.d.value = Math.round(it.d * 100);
     form.rot.value = Math.round(it.rot);
     form.color.value = it.color;
+    const legs = it.kind === "lshape" || it.kind === "ushape";
+    $("#props-legs").hidden = !legs;
+    $("#mirror").hidden = !it.pts;
+    if (legs) { form.a.value = Math.round(it.a * 100); form.b.value = Math.round(it.b * 100); }
   }
   form.addEventListener("input", (e) => {
     const it = items.find((i) => i.id === selected);
@@ -717,6 +807,12 @@
     if (n === "label") it.label = v.slice(0, 40);
     else if (n === "color") it.color = v;
     else if (n === "rot") { if (v !== "" && isFinite(+v)) it.rot = ((+v % 360) + 360) % 360; }
+    else if ((n === "w" || n === "d" || n === "a" || n === "b") && (it.kind === "lshape" || it.kind === "ushape")) {
+      const trial = Object.assign({}, it, { [n]: +v / 100 });
+      if (shapeError(trial)) return; // wait until the numbers make a valid shape
+      it[n] = trial[n];
+      it.pts = shapePts(it);
+    }
     else if (n === "w" || n === "d") {
       const m = +v / 100;
       if (!(m >= 0.05 && m <= 10)) return;
@@ -732,6 +828,14 @@
   form.addEventListener("submit", (e) => e.preventDefault());
   $("#rot90").addEventListener("click", () => { const it = items.find((i) => i.id === selected); if (it) { it.rot = (it.rot + 90) % 360; changed(); } });
   $("#dup").addEventListener("click", duplicate);
+  $("#mirror").addEventListener("click", mirror);
+  function mirror() {
+    const it = items.find((i) => i.id === selected);
+    if (!it || !it.pts) return;
+    if (it.kind === "lshape" || it.kind === "ushape") { it.mirror = !it.mirror; it.pts = shapePts(it); }
+    else it.pts = it.pts.map(([x, y]) => [-x, y]).reverse();
+    changed();
+  }
   $("#del").addEventListener("click", removeSelected);
 
   function duplicate() {

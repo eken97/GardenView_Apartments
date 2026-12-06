@@ -97,6 +97,16 @@ form input[type=color] { padding: 1px; height: 30px; width: 60px; }
 .row { display: flex; gap: 8px; }
 .row > label { flex: 1; }
 .row.btns { flex-wrap: wrap; gap: 6px; }
+.shape-pick { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-bottom: 8px; }
+.shape-pick label { margin: 0; position: relative; }
+.shape-pick input { position: absolute; opacity: 0; pointer-events: none; }
+.shape-pick span { display: block; text-align: center; font-size: 12px; padding: 5px 4px; border: 1px solid var(--line);
+  border-radius: 5px; cursor: pointer; color: var(--ink); }
+.shape-pick input:checked + span { background: var(--ink); color: #fff; border-color: var(--ink); }
+.shape-pick input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 1px; }
+#shape-preview { width: 100%; height: 110px; display: block; margin-bottom: 8px; background: #f6f7f9; border-radius: 6px; }
+form label b { color: var(--accent); }
+.err { color: #b3261e; font-size: 12px; margin: 0 0 8px; }
 .hint, .muted { font-size: 12px; color: var(--muted); }
 .info { margin-top: 18px; border-top: 1px solid var(--line); padding-top: 10px; font-size: 12px; color: var(--ink-2); line-height: 1.5; }
 .info h4 { margin: 0 0 4px; font-size: 13px; color: var(--ink); }

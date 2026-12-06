@@ -160,7 +160,90 @@ def is_hatch_cell(dr, clusters):
     return any(c.contains(r) for c in clusters)
 
 
-def drawings_to_svg(drs, clusters=()):
+def has_curve(dr):
+    return any(it[0] == "c" for it in dr["items"])
+
+
+def is_box(dr):
+    """A rectangle-like path (re / qu / 4-5 line closed shape)."""
+    ops = [it[0] for it in dr["items"]]
+    return ops in (["re"], ["qu"]) or (set(ops) == {"l"} and 3 <= len(ops) <= 5)
+
+
+def fixture_ids(drs):
+    """Built-in fixtures that come with the apartment (kitchen counters with sink/hob,
+    bath, shower tray, WC, basin, pipe boxing). Returns a set of id(drawing).
+    Loose furniture (beds, sofas, tables, chairs, wardrobes) is everything else."""
+    small = [d for d in drs if ((d["rect"].width < 14 and d["rect"].height < 14)
+                                or (min(d["rect"].width, d["rect"].height) < 4.5 and max(d["rect"].width, d["rect"].height) < 30))
+             and key_color(d.get("fill")) != WALL and not (d["rect"].width < 1.4 and d["rect"].height < 1.4
+                                                         and d["type"] == "f")]
+    # spatial grid (cell 8 pt) so lookups only check nearby shapes
+    grid = {}
+    for d in small:
+        r = d["rect"]
+        for gx in range(int(r.x0 // 8), int(r.x1 // 8) + 1):
+            for gy in range(int(r.y0 // 8), int(r.y1 // 8) + 1):
+                grid.setdefault((gx, gy), []).append(d)
+
+    def near(r):
+        seen, out = set(), []
+        for gx in range(int((r.x0 - 1) // 8), int((r.x1 + 1) // 8) + 1):
+            for gy in range(int((r.y0 - 1) // 8), int((r.y1 + 1) // 8) + 1):
+                for d in grid.get((gx, gy), ()):
+                    if id(d) not in seen:
+                        seen.add(id(d))
+                        out.append(d)
+        return out
+    zones = []
+    for d in small:
+        r = d["rect"]
+        short, long_ = sorted((r.width, r.height))
+        if d["type"] == "fs" and has_curve(d) and short < 4 and not (long_ > 7 and short < 2):
+            zones.append(r)  # WC, basin, bath tub (curved white shapes); pillows excluded
+        elif d["type"] == "fs" and 2.6 < short and long_ < 4 and not has_curve(d) and len(d["items"]) <= 4:
+            zones.append(r)  # hob
+    for d in small:  # kitchen counters: long thin box holding sink / hob line work
+        r = d["rect"]
+        short, long_ = sorted((r.width, r.height))
+        if is_box(d) and 2.9 < short < 4.0 and long_ >= 2.5 * short:
+            inner = sum(1 for e in near(r) if e is not d and e["type"] == "fs" and (r + (-0.2, -0.2, 0.2, 0.2)).contains(e["rect"]))
+            if inner >= 2:
+                zones.append(r)
+        # shower tray / bath drawn as a box with a slightly smaller box inside
+        if is_box(d) and 3.3 < short < 5 and 4 < long_ < 10:
+            for e in near(r):
+                q = e["rect"]
+                if e is not d and is_box(e) and 0.15 < q.x0 - r.x0 < 0.6 and 0.15 < r.x1 - q.x1 < 0.6                         and 0.15 < q.y0 - r.y0 < 0.6 and 0.15 < r.y1 - q.y1 < 0.6:
+                    zones.append(r)
+                    break
+    # grow each zone to the smallest box that contains it (counter around a hob, vanity around a basin)
+    grown = []
+    for z in zones:
+        best = None
+        for d in near(z):
+            r = d["rect"]
+            if is_box(d) and r != z and (r + (-0.3, -0.3, 0.3, 0.3)).contains(z) and max(r.width, r.height) < 30:
+                if min(r.width, r.height) < 4.5 and (best is None or r.width * r.height < best.width * best.height):
+                    best = r
+        grown.append(fitz.Rect(best) if best else fitz.Rect(z))
+    out = set()
+    for z in grown:
+        zz = z + (-0.3, -0.3, 0.3, 0.3)
+        for d in near(z):
+            if zz.contains(d["rect"]):
+                out.add(id(d))
+    # thin pipe boxing next to bathroom fixtures
+    for d in small:
+        r = d["rect"]
+        short, long_ = sorted((r.width, r.height))
+        if is_box(d) and short < 1.7 and 5 < long_ < 10 and any(
+                (z + (-0.2, -0.2, 0.2, 0.2)).intersects(r) for z in grown if abs(z.x0 - r.x0) < 20 and abs(z.y0 - r.y0) < 20):
+            out.add(id(d))
+    return out
+
+
+def drawings_to_svg(drs, clusters=(), fixtures=frozenset()):
     """Merge consecutive drawings with the same style into one <path>; keeps paint order.
     Walls (dark fill) get class "w" so the app can tell them apart from the line work.
     Balcony checker cells are replaced by one patterned rect per balcony."""
@@ -177,13 +260,15 @@ def drawings_to_svg(drs, clusters=()):
 
     def flush():
         if buf:
-            if last[0] == rgb(WALL) and last[1] == "none":
+            if last[-1]:
+                cls = "x"  # built-in fixture (kitchen, bathroom): stays visible when faded
+            elif last[0] == rgb(WALL) and last[1] == "none":
                 cls = "w"  # walls
             elif last[0] in FLOOR_HEX and last[1] == "none":
                 cls = "f"  # coloured floor of a unit
             else:
                 cls = "d"  # everything else: fixtures, furniture, doors, hatching
-            out.append(f'<path class="{cls}" {style_attrs(last)} d="{"".join(buf)}"/>')
+            out.append(f'<path class="{cls}" {style_attrs(last[:-1])} d="{"".join(buf)}"/>')
 
     for dr in drs:
         if dr is first:
@@ -197,7 +282,7 @@ def drawings_to_svg(drs, clusters=()):
         d = path_d(dr)
         if not d:
             continue
-        k = style_key(dr)
+        k = style_key(dr) + (id(dr) in fixtures,)
         if k != last:
             flush()
             buf = []
@@ -435,6 +520,8 @@ def main():
 
     # 4. Apartments JSON + SVGs
     plan_drs = [d for d in drs if d["rect"].intersects(PLAN_CLIP) and d["rect"].x0 < 480]
+    fixtures = fixture_ids(plan_drs)
+    print(f"built-in fixture shapes: {len(fixtures)}")
     apartments = []
     for f in sorted(fills, key=lambda f: f["apt"]):
         n, t = f["apt"], table[f["apt"]]
@@ -476,7 +563,7 @@ def main():
             f'<rect x="{r2(box.x0)}" y="{r2(box.y0)}" width="{r2(box.width)}" height="{r2(box.height)}" fill="#404040"/>'
             f'<polygon points="{pts}" fill="#fff" stroke="#fff" stroke-width="3.2" stroke-linejoin="miter"/></mask>'
             f'<clipPath id="c{n}"><rect x="{r2(box.x0)}" y="{r2(box.y0)}" width="{r2(box.width)}" height="{r2(box.height)}"/></clipPath></defs>\n'
-            f'<g clip-path="url(#c{n})"><g mask="url(#m{n})">\n{drawings_to_svg(sub, balconies)}\n</g></g>\n'
+            f'<g clip-path="url(#c{n})"><g mask="url(#m{n})">\n{drawings_to_svg(sub, balconies, fixtures)}\n</g></g>\n'
             f'<polygon class="outline" points="{pts}" fill="none" stroke="#e4572e" stroke-width="1.6" vector-effect="non-scaling-stroke" stroke-dasharray="7 4" pointer-events="none"/>\n'
             f"</svg>\n"
         )
@@ -495,7 +582,7 @@ def main():
     with open(os.path.join(OUT, "overview.svg"), "w", encoding="utf-8") as fh:
         fh.write(
             f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{vb}">\n'
-            f"<defs>{HATCH_PATTERN}</defs>\n{drawings_to_svg(plan_drs, balconies)}\n"
+            f"<defs>{HATCH_PATTERN}</defs>\n{drawings_to_svg(plan_drs, balconies, fixtures)}\n"
             f'<g class="labels" font-family="Helvetica, Arial, sans-serif" font-size="7" fill="#00163d">\n'
             + "\n".join(txt) + "\n</g>\n</svg>\n"
         )

@@ -55,13 +55,25 @@
         <h3>Furniture</h3>
         <div id="cat-list"></div>
         <details class="custom" open>
-          <summary>Custom rectangle</summary>
-          <form id="custom-rect">
+          <summary>Custom item</summary>
+          <form id="custom-shape">
+            <div class="shape-pick" role="radiogroup" aria-label="Shape">
+              <label><input type="radio" name="shape" value="rect" checked><span>Rectangle</span></label>
+              <label><input type="radio" name="shape" value="lshape"><span>L-shape</span></label>
+              <label><input type="radio" name="shape" value="ushape"><span>U-shape</span></label>
+              <label><input type="radio" name="shape" value="oval"><span>Round</span></label>
+            </div>
+            <svg id="shape-preview" viewBox="-60 -45 120 90" aria-hidden="true"></svg>
             <label>Name <input name="label" value="Item" maxlength="40"></label>
             <div class="row">
-              <label>Width (cm) <input name="w" type="number" min="5" max="1000" step="1" value="100" required></label>
-              <label>Depth (cm) <input name="d" type="number" min="5" max="1000" step="1" value="60" required></label>
+              <label><span>Width <b>W</b> (cm)</span> <input name="w" type="number" min="5" max="1000" step="1" value="100" required></label>
+              <label><span>Depth <b>D</b> (cm)</span> <input name="d" type="number" min="5" max="1000" step="1" value="60" required></label>
             </div>
+            <div class="row" id="leg-fields" hidden>
+              <label><span>Back <b>A</b> (cm)</span> <input name="a" type="number" min="5" max="1000" step="1" value="90"></label>
+              <label><span>Side <b>B</b> (cm)</span> <input name="b" type="number" min="5" max="1000" step="1" value="90"></label>
+            </div>
+            <p class="err" id="shape-err" hidden></p>
             <button class="btn primary" type="submit">Add</button>
           </form>
           <p class="hint">For any other outline use <b>Draw shape</b>: click the corners, double-click or press Enter to finish.</p>
@@ -99,10 +111,15 @@
             <label>Width (cm) <input name="w" type="number" min="5" max="1000" step="1"></label>
             <label>Depth (cm) <input name="d" type="number" min="5" max="1000" step="1"></label>
           </div>
+          <div class="row" id="props-legs" hidden>
+            <label>Back A (cm) <input name="a" type="number" min="5" max="1000" step="1"></label>
+            <label>Side B (cm) <input name="b" type="number" min="5" max="1000" step="1"></label>
+          </div>
           <label>Rotation (°) <input name="rot" type="number" step="1"></label>
           <label>Colour <input name="color" type="color"></label>
           <div class="row btns">
             <button type="button" class="btn" id="rot90" title="Rotate 90° (R)">Rotate 90°</button>
+            <button type="button" class="btn" id="mirror" title="Flip left-right (F)" hidden>Mirror</button>
             <button type="button" class="btn" id="dup" title="Duplicate (Ctrl+D)">Duplicate</button>
             <button type="button" class="btn danger" id="del" title="Delete (Del)">Delete</button>
           </div>
