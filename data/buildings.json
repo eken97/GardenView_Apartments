@@ -1,0 +1,18 @@
+[
+ {
+  "id": "gv",
+  "name": "Garden View",
+  "floor": "First Floor",
+  "source": "Blackrock Villas Brochure-3.pdf, page 18 (Garden View - First Floor)",
+  "json": "data/gv/apartments.json",
+  "overview": "data/gv/overview.svg"
+ },
+ {
+  "id": "cv",
+  "name": "Convent View",
+  "floor": "First Floor",
+  "source": "Blackrock_Villas_Brochure_phase1.pdf, page 18 (Convent View - First Floor)",
+  "json": "data/cv/apartments.json",
+  "overview": "data/cv/overview.svg"
+ }
+]

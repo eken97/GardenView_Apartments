@@ -1,4 +1,7 @@
 {
+ "id": "gv",
+ "name": "Garden View",
+ "floor": "First Floor",
  "source": "Blackrock Villas Brochure-3.pdf, page 18 (Garden View - First Floor)",
  "disclaimer": "Plans and dimensions are indicative only and subject to change.",
  "units": "Polygons and SVGs use PDF points; multiply by metersPerUnit for metres.",
@@ -60,7 +63,7 @@
    "flags": [
     "counter scale deviates -12.8% from area scale"
    ],
-   "svg": "data/apt-8.svg"
+   "svg": "data/gv/apt-8.svg"
   },
   {
    "apt": 9,
@@ -100,7 +103,7 @@
    "counterDepthM": 0.602,
    "scaleCounter": 0.17927,
    "flags": [],
-   "svg": "data/apt-9.svg"
+   "svg": "data/gv/apt-9.svg"
   },
   {
    "apt": 10,
@@ -166,7 +169,7 @@
    "flags": [
     "no kitchen counter found"
    ],
-   "svg": "data/apt-10.svg"
+   "svg": "data/gv/apt-10.svg"
   },
   {
    "apt": 11,
@@ -222,7 +225,7 @@
    "counterDepthM": 0.602,
    "scaleCounter": 0.17927,
    "flags": [],
-   "svg": "data/apt-11.svg"
+   "svg": "data/gv/apt-11.svg"
   },
   {
    "apt": 12,
@@ -278,7 +281,7 @@
    "counterDepthM": 0.611,
    "scaleCounter": 0.17678,
    "flags": [],
-   "svg": "data/apt-12.svg"
+   "svg": "data/gv/apt-12.svg"
   },
   {
    "apt": 13,
@@ -336,7 +339,7 @@
    "flags": [
     "counter scale deviates -6.3% from area scale"
    ],
-   "svg": "data/apt-13.svg"
+   "svg": "data/gv/apt-13.svg"
   },
   {
    "apt": 14,
@@ -394,7 +397,7 @@
    "flags": [
     "counter scale deviates -6.3% from area scale"
    ],
-   "svg": "data/apt-14.svg"
+   "svg": "data/gv/apt-14.svg"
   },
   {
    "apt": 15,
@@ -460,7 +463,7 @@
    "flags": [
     "counter scale deviates -6.3% from area scale"
    ],
-   "svg": "data/apt-15.svg"
+   "svg": "data/gv/apt-15.svg"
   },
   {
    "apt": 16,
@@ -518,7 +521,7 @@
    "flags": [
     "no kitchen counter found"
    ],
-   "svg": "data/apt-16.svg"
+   "svg": "data/gv/apt-16.svg"
   },
   {
    "apt": 17,
@@ -590,7 +593,7 @@
    "counterDepthM": 0.586,
    "scaleCounter": 0.18416,
    "flags": [],
-   "svg": "data/apt-17.svg"
+   "svg": "data/gv/apt-17.svg"
   },
   {
    "apt": 61,
@@ -648,7 +651,7 @@
    "flags": [
     "no kitchen counter found"
    ],
-   "svg": "data/apt-61.svg"
+   "svg": "data/gv/apt-61.svg"
   },
   {
    "apt": 62,
@@ -706,7 +709,7 @@
    "flags": [
     "no kitchen counter found"
    ],
-   "svg": "data/apt-62.svg"
+   "svg": "data/gv/apt-62.svg"
   },
   {
    "apt": 63,
@@ -764,7 +767,7 @@
    "flags": [
     "counter scale deviates -20.4% from area scale"
    ],
-   "svg": "data/apt-63.svg"
+   "svg": "data/gv/apt-63.svg"
   },
   {
    "apt": 64,
@@ -822,7 +825,7 @@
    "flags": [
     "counter scale deviates -18.3% from area scale"
    ],
-   "svg": "data/apt-64.svg"
+   "svg": "data/gv/apt-64.svg"
   },
   {
    "apt": 65,
@@ -928,7 +931,7 @@
    "flags": [
     "no kitchen counter found"
    ],
-   "svg": "data/apt-65.svg"
+   "svg": "data/gv/apt-65.svg"
   },
   {
    "apt": 66,
@@ -970,7 +973,7 @@
    "flags": [
     "no kitchen counter found"
    ],
-   "svg": "data/apt-66.svg"
+   "svg": "data/gv/apt-66.svg"
   },
   {
    "apt": 67,
@@ -1034,7 +1037,7 @@
    "counterDepthM": 0.584,
    "scaleCounter": 0.18484,
    "flags": [],
-   "svg": "data/apt-67.svg"
+   "svg": "data/gv/apt-67.svg"
   },
   {
    "apt": 68,
@@ -1083,7 +1086,7 @@
    "flags": [
     "no kitchen counter found"
    ],
-   "svg": "data/apt-68.svg"
+   "svg": "data/gv/apt-68.svg"
   },
   {
    "apt": 69,
@@ -1130,7 +1133,7 @@
    "counterDepthM": 0.61,
    "scaleCounter": 0.17704,
    "flags": [],
-   "svg": "data/apt-69.svg"
+   "svg": "data/gv/apt-69.svg"
   },
   {
    "apt": 70,
@@ -1177,7 +1180,7 @@
    "counterDepthM": 0.61,
    "scaleCounter": 0.17704,
    "flags": [],
-   "svg": "data/apt-70.svg"
+   "svg": "data/gv/apt-70.svg"
   },
   {
    "apt": 71,
@@ -1224,7 +1227,7 @@
    "counterDepthM": 0.61,
    "scaleCounter": 0.17704,
    "flags": [],
-   "svg": "data/apt-71.svg"
+   "svg": "data/gv/apt-71.svg"
   },
   {
    "apt": 72,
@@ -1271,7 +1274,7 @@
    "counterDepthM": 0.61,
    "scaleCounter": 0.17704,
    "flags": [],
-   "svg": "data/apt-72.svg"
+   "svg": "data/gv/apt-72.svg"
   },
   {
    "apt": 73,
@@ -1345,7 +1348,7 @@
    "flags": [
     "counter scale deviates -14.6% from area scale"
    ],
-   "svg": "data/apt-73.svg"
+   "svg": "data/gv/apt-73.svg"
   },
   {
    "apt": 74,
@@ -1403,7 +1406,7 @@
    "flags": [
     "counter scale deviates -13.3% from area scale"
    ],
-   "svg": "data/apt-74.svg"
+   "svg": "data/gv/apt-74.svg"
   },
   {
    "apt": 75,
@@ -1477,7 +1480,7 @@
    "flags": [
     "no kitchen counter found"
    ],
-   "svg": "data/apt-75.svg"
+   "svg": "data/gv/apt-75.svg"
   },
   {
    "apt": 143,
@@ -1517,7 +1520,7 @@
    "counterDepthM": 0.603,
    "scaleCounter": 0.179,
    "flags": [],
-   "svg": "data/apt-143.svg"
+   "svg": "data/gv/apt-143.svg"
   },
   {
    "apt": 144,
@@ -1557,7 +1560,7 @@
    "counterDepthM": 0.586,
    "scaleCounter": 0.18416,
    "flags": [],
-   "svg": "data/apt-144.svg"
+   "svg": "data/gv/apt-144.svg"
   },
   {
    "apt": 145,
@@ -1599,7 +1602,7 @@
    "flags": [
     "counter scale deviates -5.5% from area scale"
    ],
-   "svg": "data/apt-145.svg"
+   "svg": "data/gv/apt-145.svg"
   },
   {
    "apt": 146,
@@ -1663,7 +1666,7 @@
    "counterDepthM": 0.586,
    "scaleCounter": 0.18416,
    "flags": [],
-   "svg": "data/apt-146.svg"
+   "svg": "data/gv/apt-146.svg"
   },
   {
    "apt": 147,
@@ -1719,7 +1722,7 @@
    "counterDepthM": 0.586,
    "scaleCounter": 0.18416,
    "flags": [],
-   "svg": "data/apt-147.svg"
+   "svg": "data/gv/apt-147.svg"
   },
   {
    "apt": 148,
@@ -1775,7 +1778,7 @@
    "counterDepthM": 0.583,
    "scaleCounter": 0.18507,
    "flags": [],
-   "svg": "data/apt-148.svg"
+   "svg": "data/gv/apt-148.svg"
   },
   {
    "apt": 149,
@@ -1817,7 +1820,7 @@
    "flags": [
     "no kitchen counter found"
    ],
-   "svg": "data/apt-149.svg"
+   "svg": "data/gv/apt-149.svg"
   },
   {
    "apt": 150,
@@ -1882,7 +1885,7 @@
    "flags": [
     "no kitchen counter found"
    ],
-   "svg": "data/apt-150.svg"
+   "svg": "data/gv/apt-150.svg"
   },
   {
    "apt": 151,
@@ -1940,7 +1943,7 @@
    "flags": [
     "no kitchen counter found"
    ],
-   "svg": "data/apt-151.svg"
+   "svg": "data/gv/apt-151.svg"
   },
   {
    "apt": 152,
@@ -1996,7 +1999,7 @@
    "counterDepthM": 0.586,
    "scaleCounter": 0.18416,
    "flags": [],
-   "svg": "data/apt-152.svg"
+   "svg": "data/gv/apt-152.svg"
   },
   {
    "apt": 153,
@@ -2068,7 +2071,7 @@
    "counterDepthM": 0.602,
    "scaleCounter": 0.17927,
    "flags": [],
-   "svg": "data/apt-153.svg"
+   "svg": "data/gv/apt-153.svg"
   }
  ]
 }

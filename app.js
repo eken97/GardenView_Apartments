@@ -1,5 +1,6 @@
 /* Blackrock Villas – First Floor Planner
- * Plain JS, no build. Data comes from data/apartments.json (made by tools/extract.py).
+ * Plain JS, no build. Data comes from data/buildings.json and data/<building>/apartments.json
+ * (made by tools/extract.py). Apartments are keyed "<building>-<number>", e.g. "cv-12".
  * World units in the planner are metres; the apartment's top-left bbox corner is (0, 0).
  */
 (() => {
@@ -58,7 +59,13 @@
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
   // ---------- state ----------
-  let DATA = null;
+  const BLD = {};          // building id -> {id, name, floor, metersPerUnit, counterCheck, apartments, planViewBox}
+  let BLIST = [];          // buildings in display order
+  let APTS = [];           // all apartments of all buildings; each has .b (building id) and .key
+  const bld = (a) => BLD[a.b];
+  const aptTitle = (a) => `${bld(a).name} · Apt ${a.apt}`;
+  const m2Text = (a) => a.m2Range ? `≈${a.m2} m² (brochure ${a.m2Range[0]}–${a.m2Range[1]})` : `${a.m2} m²`;
+  const storeKey = (a) => STORE + a.b + "-apt-" + a.apt;
   const svgCache = new Map();
   const prefs = Object.assign({ grid: true, fade: true, labels: true, types: TYPE_ORDER.slice() },
     JSON.parse(localStorage.getItem(STORE + "prefs2") || "{}"));
@@ -75,9 +82,15 @@
   const gPlan = $("#plan"), gItems = $("#items"), gOverlay = $("#overlay"), gScale = $("#scalebar"), rGrid = $("#grid");
 
   // ---------- boot ----------
-  fetch("data/apartments.json").then((r) => r.json()).then((d) => {
-    DATA = d;
-    buildOverview();
+  const getJSON = (u) => fetch(u).then((r) => { if (!r.ok) throw new Error(`${u}: ${r.status}`); return r.json(); });
+  getJSON("data/buildings.json").then((list) => Promise.all(list.map(async (b) => {
+    const d = await getJSON(b.json);
+    BLD[b.id] = Object.assign({}, d, b);
+    for (const a of d.apartments) { a.b = b.id; a.key = b.id + "-" + a.apt; }
+    return d.apartments;
+  })).then((lists) => { APTS = lists.flat(); BLIST = list.map((b) => BLD[b.id]); return list; })).then((list) => {
+    migrateStorage();
+    buildOverview(list);
     buildCatalog();
     window.addEventListener("hashchange", route);
     route();
@@ -86,9 +99,25 @@
       `<p style="padding:20px">Could not load the plan data (${esc(e.message)}). If you opened the file directly, serve the folder instead: <code>python -m http.server</code>.</p>`;
   });
 
+  // Layouts saved before there were two buildings belong to Garden View ("apt-12" -> "gv-apt-12").
+  function migrateStorage() {
+    try {
+      const keys = [];
+      for (let i = 0; i < localStorage.length; i++) keys.push(localStorage.key(i));
+      for (const k of keys) {
+        const m = k && k.match(/^(.*)apt-(\d+)$/);
+        if (m && m[1] === STORE && localStorage.getItem(STORE + "gv-apt-" + m[2]) === null) {
+          localStorage.setItem(STORE + "gv-apt-" + m[2], localStorage.getItem(k));
+        }
+      }
+    } catch (err) { console.warn("migration failed", err); }
+  }
+
   function route() {
-    const m = location.hash.match(/^#apt-(\d+)$/);
-    const a = m && DATA.apartments.find((x) => x.apt === +m[1]);
+    const old = location.hash.match(/^#apt-(\d+)$/);
+    if (old) { location.replace("#gv-" + old[1]); return; }
+    const m = location.hash.match(/^#([a-z]+-\d+)$/);
+    const a = m && APTS.find((x) => x.key === m[1]);
     if (a) openPlanner(a);
     else showOverview();
   }
@@ -96,60 +125,87 @@
   // =====================================================================
   // Overview
   // =====================================================================
-  async function buildOverview() {
-    const txt = await fetch("data/overview.svg").then((r) => r.text());
-    const host = $("#ov-svg");
-    host.innerHTML = txt.replace(/id="hatch"/g, 'id="hatchO"').replace(/#hatch\)/g, "#hatchO)");
-    const svg = host.querySelector("svg");
-    svg.setAttribute("preserveAspectRatio", "xMidYMid meet");
-    const hits = el("g", { class: "hits" });
-    svg.insertBefore(hits, svg.querySelector(".labels"));
+  async function buildOverview(list) {
+    const host = $("#ov-plans");
     const tip = $("#ov-tip");
-    for (const a of DATA.apartments) {
-      const p = el("polygon", {
-        class: "hit", points: a.poly.map((q) => q.join(",")).join(" "), tabindex: 0, role: "link",
-        "data-apt": a.apt, "aria-label": `Apartment ${a.apt}, ${a.name}, ${a.type}, ${a.m2} square metres`,
-      }, hits);
-      p.addEventListener("click", () => (location.hash = "#apt-" + a.apt));
-      p.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); location.hash = "#apt-" + a.apt; } });
-      p.addEventListener("pointerenter", () => highlight(a.apt, true));
-      p.addEventListener("pointerleave", () => { highlight(a.apt, false); tip.hidden = true; });
-      p.addEventListener("pointermove", (e) => {
-        const box = $(".ov-plan").getBoundingClientRect();
-        tip.innerHTML = `<b>Apt ${a.apt} · ${esc(a.name)}</b><br>${a.type} · ${a.m2} m² · ${a.ft2.toLocaleString()} ft²` +
-          (countSaved(a.apt) ? `<br>${countSaved(a.apt)} items placed` : "");
-        tip.hidden = false;
-        tip.style.left = Math.min(e.clientX - box.left + 14, box.width - tip.offsetWidth - 6) + "px";
-        tip.style.top = (e.clientY - box.top + 14) + "px";
-      });
-    }
+    const aspect = (b) => b.planViewBox[2] / b.planViewBox[3];
+    host.style.setProperty("--asum", list.reduce((t, b) => t + aspect(BLD[b.id]), 0).toFixed(3));
+    const panels = list.map((b) => {
+      const panel = document.createElement("section");
+      panel.className = "ov-plan";
+      panel.style.flexGrow = aspect(BLD[b.id]).toFixed(3);
+      panel.innerHTML = `<h2>${esc(b.name)} <span>${esc(b.floor)}</span></h2><div class="ov-svg" aria-label="${esc(b.name)} ${esc(b.floor)} plan"></div>`;
+      host.insertBefore(panel, tip);
+      return panel;
+    });
+    await Promise.all(list.map(async (b, i) => {
+      const txt = await fetch(b.overview).then((r) => r.text());
+      const box = panels[i].querySelector(".ov-svg");
+      box.innerHTML = txt.replace(/id="hatch"/g, `id="hatchO-${b.id}"`).replace(/#hatch\)/g, `#hatchO-${b.id})`);
+      const svg = box.querySelector("svg");
+      svg.setAttribute("preserveAspectRatio", "xMidYMid meet");
+      const hits = el("g", { class: "hits" });
+      svg.insertBefore(hits, svg.querySelector(".labels"));
+      for (const a of BLD[b.id].apartments) {
+        const go = () => (location.hash = "#" + a.key);
+        const p = el("polygon", {
+          class: "hit", points: a.poly.map((q) => q.join(",")).join(" "), tabindex: 0, role: "link",
+          "data-key": a.key, "aria-label": `${aptTitle(a)}, ${a.name}, ${a.type}, ${a.m2} square metres`,
+        }, hits);
+        p.addEventListener("click", go);
+        p.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
+        p.addEventListener("pointerenter", () => highlight(a.key, true));
+        p.addEventListener("pointerleave", () => { highlight(a.key, false); tip.hidden = true; });
+        p.addEventListener("pointermove", (e) => {
+          const hb = host.getBoundingClientRect();
+          const n = countSaved(a);
+          tip.innerHTML = `<b>${esc(aptTitle(a))} · ${esc(a.name)}</b><br>${a.type} · ${m2Text(a)} · ${a.ft2.toLocaleString()} ft²` +
+            (n ? `<br>${n} items placed` : "");
+          tip.hidden = false;
+          tip.style.left = Math.max(4, Math.min(e.clientX - hb.left + 14, hb.width - tip.offsetWidth - 6)) + "px";
+          tip.style.top = (e.clientY - hb.top + 14) + "px";
+        });
+      }
+    }));
     applyTypeFilter();
   }
 
-  function highlight(n, on) {
-    $$(`.hit[data-apt="${n}"]`).forEach((h) => h.classList.toggle("hl", on));
-    $$(`.apt-list a[data-apt="${n}"]`).forEach((h) => h.classList.toggle("hl", on));
+  function highlight(key, on) {
+    $$(`.hit[data-key="${key}"]`).forEach((h) => h.classList.toggle("hl", on));
+    $$(`.apt-list a[data-key="${key}"]`).forEach((h) => h.classList.toggle("hl", on));
   }
 
-  function countSaved(n) {
-    try { return (JSON.parse(localStorage.getItem(STORE + "apt-" + n)) || { items: [] }).items.length; } catch { return 0; }
+  function countSaved(a) {
+    try { return (JSON.parse(localStorage.getItem(storeKey(a))) || { items: [] }).items.length; } catch { return 0; }
   }
 
   function buildList() {
     const ul = $("#apt-list");
     ul.innerHTML = "";
-    for (const a of DATA.apartments.slice().sort((x, y) => x.apt - y.apt)) {
-      if (!prefs.types.includes(a.type)) continue;
-      const n = countSaved(a.apt);
-      const li = document.createElement("li");
-      li.innerHTML = `<a href="#apt-${a.apt}" data-apt="${a.apt}">
-        <span class="no"><i style="background:${TYPE_COLORS[a.type]}"></i>${a.apt}</span>
-        <span>${esc(a.name)} <span class="sub">${a.type}</span>${n ? ` <span class="saved">· ${n} items</span>` : ""}</span>
-        <span class="m2">${a.m2} m²</span></a>`;
-      const link = li.firstElementChild;
-      link.addEventListener("pointerenter", () => highlight(a.apt, true));
-      link.addEventListener("pointerleave", () => highlight(a.apt, false));
-      ul.appendChild(li);
+    for (const b of BLIST) {
+      const shown = b.apartments.filter((a) => prefs.types.includes(a.type)).sort((x, y) => x.apt - y.apt);
+      const h = document.createElement("li");
+      h.className = "grp";
+      h.textContent = `${b.name} · ${b.floor}`;
+      ul.appendChild(h);
+      if (!shown.length) {
+        const li = document.createElement("li");
+        li.className = "none";
+        li.textContent = "No apartments of the chosen types.";
+        ul.appendChild(li);
+      }
+      for (const a of shown) {
+        const n = countSaved(a);
+        const li = document.createElement("li");
+        li.innerHTML = `<a href="#${a.key}" data-key="${a.key}">
+          <span class="no"><i style="background:${TYPE_COLORS[a.type]}"></i>${a.apt}</span>
+          <span>${esc(a.name)} <span class="sub">${a.type}</span>${n ? ` <span class="saved">· ${n} items</span>` : ""}</span>
+          <span class="m2">${a.m2Range ? "≈" : ""}${a.m2} m²</span></a>`;
+        const link = li.firstElementChild;
+        link.addEventListener("pointerenter", () => highlight(a.key, true));
+        link.addEventListener("pointerleave", () => highlight(a.key, false));
+        ul.appendChild(li);
+      }
     }
   }
 
@@ -157,7 +213,8 @@
     const lg = $("#legend");
     lg.innerHTML = "";
     for (const t of TYPE_ORDER) {
-      const count = DATA.apartments.filter((a) => a.type === t).length;
+      const count = APTS.filter((a) => a.type === t).length;
+      if (!count) continue;
       const b = document.createElement("button");
       b.type = "button";
       b.setAttribute("aria-pressed", prefs.types.includes(t));
@@ -175,7 +232,7 @@
     buildLegend();
     buildList();
     for (const h of $$(".hit")) {
-      const a = DATA.apartments.find((x) => x.apt === +h.dataset.apt);
+      const a = APTS.find((x) => x.key === h.dataset.key);
       const on = prefs.types.includes(a.type);
       h.style.display = on ? "" : "none";
     }
@@ -186,7 +243,7 @@
     $("#overview").hidden = false;
     document.title = "Blackrock Villas – First Floor Planner";
     apt = null;
-    if (DATA) buildList();
+    if (APTS.length) buildList();
   }
 
   // =====================================================================
@@ -195,35 +252,37 @@
   async function openPlanner(a) {
     $("#overview").hidden = true;
     $("#planner").hidden = false;
-    document.title = `Apt ${a.apt} ${a.name} – Blackrock Villas Planner`;
+    document.title = `${aptTitle(a)} ${a.name} – Blackrock Villas Planner`;
     apt = a;
-    const k = DATA.metersPerUnit;
-    const [x0, y0, x1, y1] = a.bbox;
+    const k = bld(a).metersPerUnit;
+    // Units drawn at an angle are turned by a.rot so their walls are square to the screen;
+    // a.rbox is their bbox in that turned frame.
+    const [x0, y0, x1, y1] = a.rot ? a.rbox : a.bbox;
     W = (x1 - x0) * k;
     H = (y1 - y0) * k;
 
-    $("#pl-name").textContent = `Apt ${a.apt} · ${a.name}`;
-    $("#pl-meta").textContent = `${a.type} · ${a.m2} m² (${a.ft2.toLocaleString()} ft²) · about ${fmt(W, 1)} × ${fmt(H, 1)} m overall`;
+    $("#pl-name").textContent = `${aptTitle(a)} · ${a.name}`;
+    $("#pl-meta").textContent = `${a.type} · ${m2Text(a)} (${a.ft2.toLocaleString()} ft²) · about ${fmt(W, 1)} × ${fmt(H, 1)} m overall`;
     renderInfo();
 
     // plan drawing
-    let txt = svgCache.get(a.apt);
+    let txt = svgCache.get(a.key);
     if (!txt) {
       txt = await fetch(a.svg).then((r) => r.text());
       txt = txt.replace(/id="hatch"/g, 'id="hatchP"').replace(/#hatch\)/g, "#hatchP)");
-      svgCache.set(a.apt, txt);
+      svgCache.set(a.key, txt);
     }
     if (apt !== a) return; // navigated away while loading
     const doc = new DOMParser().parseFromString(txt, "image/svg+xml");
     gPlan.replaceChildren(...[...doc.documentElement.childNodes].map((n) => document.importNode(n, true)));
-    gPlan.setAttribute("transform", `scale(${k}) translate(${-x0} ${-y0})`);
+    gPlan.setAttribute("transform", `scale(${k}) translate(${-x0} ${-y0})` + (a.rot ? ` rotate(${a.rot})` : ""));
 
     rGrid.setAttribute("x", 0); rGrid.setAttribute("y", 0);
     rGrid.setAttribute("width", fmt(W, 3)); rGrid.setAttribute("height", fmt(H, 3));
     drawScaleBar();
 
     // furniture
-    try { items = (JSON.parse(localStorage.getItem(STORE + "apt-" + a.apt)) || { items: [] }).items; } catch { items = []; }
+    try { items = loadItems(a); } catch { items = []; }
     selected = null;
     setTool("select");
     applyToggles();
@@ -231,15 +290,46 @@
     fit();
   }
 
+  // Layouts saved before a unit was turned (no "rot" stored) are moved into the turned frame.
+  function loadItems(a) {
+    const data = JSON.parse(localStorage.getItem(storeKey(a))) || { items: [] };
+    const its = data.items || [];
+    const from = data.rot || 0, to = a.rot || 0;
+    if (from === to) return its;
+    const k = bld(a).metersPerUnit;
+    const frame = (rot) => {
+      const [x0, y0] = rot ? a.rbox : a.bbox, r = rot * Math.PI / 180;
+      return { x0, y0, c: Math.cos(r), s: Math.sin(r) };
+    };
+    const F = frame(from), T = frame(to);
+    for (const it of its) {
+      // world (m) -> turned plan units -> page plan units -> new turned frame -> world
+      const u = it.x / k + F.x0, v = it.y / k + F.y0;
+      const px = u * F.c + v * F.s, py = -u * F.s + v * F.c;
+      const qx = px * T.c - py * T.s, qy = px * T.s + py * T.c;
+      it.x = +((qx - T.x0) * k).toFixed(3);
+      it.y = +((qy - T.y0) * k).toFixed(3);
+      it.rot = Math.round(((it.rot || 0) + to - from) * 10) / 10;
+    }
+    return its;
+  }
+
   function renderInfo() {
-    const a = apt, k = DATA.metersPerUnit, cc = DATA.counterCheck;
+    const a = apt, B = bld(a), k = B.metersPerUnit, cc = B.counterCheck;
+    const area = a.m2Range
+      ? `Brochure area: <b>${a.m2Range[0]}–${a.m2Range[1]} m²</b> (one range for apts ${[a.apt].concat(a.sharedWith).sort((x, y) => x - y).join(", ")}).
+        Outline area at our scale: ${fmt(a.areaAtGlobalScale, 1)} m², so about ${a.m2} m² is shown.<br>`
+      : `Brochure area: <b>${a.m2} m²</b>. Outline area at our scale: ${fmt(a.areaAtGlobalScale, 1)} m²
+        (${fmt((a.areaAtGlobalScale / a.m2 - 1) * 100, 1)}%).<br>`;
+    const ranged = B.apartments.filter((x) => x.m2Range).length;
     $("#apt-info").innerHTML = `
       <h4>About this plan</h4>
-      Brochure area: <b>${a.m2} m²</b>. Outline area at our scale: ${fmt(a.areaAtGlobalScale, 1)} m²
-      (${fmt((a.areaAtGlobalScale / a.m2 - 1) * 100, 1)}%).<br>
-      Scale: 1 m = ${fmt(1 / k, 2)} plan units, from the brochure areas of all ${DATA.apartments.length} units
-      (cross-checked: kitchen counters measure ${cc.medianDepthAtAreaScaleM} m on average, standard is 0.60 m).<br>
+      ${B.name}, ${B.floor.toLowerCase()}.<br>
+      ${area}
+      Scale: 1 m = ${fmt(1 / k, 2)} plan units, from the brochure areas of ${ranged ? `the ${B.apartments.length - ranged} units with a single area` : `all ${B.apartments.length} units`}
+      (cross-checked: ${cc.found} kitchen counters measure ${cc.medianDepthAtAreaScaleM} m on average, standard is 0.60 m).<br>
       ${a.counterDepthM ? `Kitchen counter here: ${a.counterDepthM} m.<br>` : ""}
+      ${a.rot ? `This unit is drawn at an angle in the brochure; it is turned ${fmt(Math.abs(a.rot), 0)}° here so the walls line up with the screen.<br>` : ""}
       Expect errors of a few centimetres per metre. The dashed orange line is the unit outline used for the area.
       ${a.balconies.length ? "<br>The recessed balcony is not counted in the floor area." : ""}`;
   }
@@ -867,7 +957,7 @@
     changed();
   }
   $("#clear").addEventListener("click", () => {
-    if (!items.length || !confirm(`Remove all ${items.length} items from apartment ${apt.apt}?`)) return;
+    if (!items.length || !confirm(`Remove all ${items.length} items from ${aptTitle(apt)}?`)) return;
     items = []; selected = null; changed();
   });
 
@@ -877,13 +967,13 @@
     renderItems();
     if (!keepForm) renderProps();
     clearTimeout(saveTimer);
-    const n = apt.apt, data = JSON.stringify({ v: 1, items });
+    const key = storeKey(apt), data = JSON.stringify({ v: 1, rot: apt.rot || 0, items });
     saveTimer = setTimeout(() => {
-      try { localStorage.setItem(STORE + "apt-" + n, data); } catch (err) { console.warn("save failed", err); }
+      try { localStorage.setItem(key, data); } catch (err) { console.warn("save failed", err); }
     }, 150);
   }
   window.addEventListener("beforeunload", () => {
-    if (apt) localStorage.setItem(STORE + "apt-" + apt.apt, JSON.stringify({ v: 1, items }));
+    if (apt) localStorage.setItem(storeKey(apt), JSON.stringify({ v: 1, rot: apt.rot || 0, items }));
   });
 
   // ---------- PNG export ----------
@@ -912,8 +1002,8 @@
       const t = el("text", { x: 0, y, "font-size": size, "font-family": "Arial, sans-serif", "font-weight": weight, fill: color }, svg);
       t.textContent = s;
     };
-    T(-m - top + 0.35, `Blackrock Villas · Apt ${apt.apt} · ${apt.name} · ${apt.type} · ${apt.m2} m²`, 0.26, 700, "#00163d");
-    T(-m - top + 0.68, "First floor (Garden View). Grid: 0.5 m / 1 m.", 0.17, 400, "#3c4a66");
+    T(-m - top + 0.35, `Blackrock Villas · ${aptTitle(apt)} · ${apt.name} · ${apt.type} · ${m2Text(apt)}`, 0.26, 700, "#00163d");
+    T(-m - top + 0.68, `${bld(apt).floor} (${bld(apt).name}). Grid: 0.5 m / 1 m.`, 0.17, 400, "#3c4a66");
     T(H + 1.35, "Plans are indicative only. Dimensions are estimated from brochure areas. Check on site.", 0.17, 400, "#7a3b00");
 
     const xml = new XMLSerializer().serializeToString(svg);
@@ -930,7 +1020,7 @@
       const blob = await new Promise((res) => c.toBlob(res, "image/png"));
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
-      a.download = `blackrock-villas-apt-${apt.apt}-${apt.name.toLowerCase()}.png`;
+      a.download = `blackrock-villas-${bld(apt).name.toLowerCase().replace(/\W+/g, "-")}-apt-${apt.apt}-${apt.name.toLowerCase()}.png`;
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(a.href), 4000);
     } catch (err) {

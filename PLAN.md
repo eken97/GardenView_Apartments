@@ -44,3 +44,11 @@ Static website on GitHub Pages (no server, no build). The user picks an apartmen
 - Auto-crop may merge or split shapes at shared walls. Mitigation: label seeds, then manual fixes.
 - Scale accuracy is about 2–3% (area-based). The counter check should improve it.
 - Brochure content belongs to Glenveagh Homes. Check usage rights before a public publish.
+
+## Phase 2: Convent View (added 2026-12-06)
+- Source: `Blackrock_Villas_Brochure_phase1.pdf`, PDF page 18, "Convent View – First Floor": 15 units (5–19).
+- Differences: black walls, other fill colours, ~2.4x larger drawing (shape thresholds scaled), one wing at 55°,
+  labels with dotted leader lines (used for matching), table rows with several units and an area range.
+- Decisions (agreed with user): both plans side by side on the start page; units labelled "Convent View · Apt 12";
+  layouts saved per building (`gv-apt-<n>`, `cv-apt-<n>`); old Garden View layouts migrated.
+- Data now per building in `data/gv/` and `data/cv/`, listed in `data/buildings.json`.
